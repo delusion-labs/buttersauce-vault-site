@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buttersauce Vault</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <template id="tripwire-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2 14 13H2L8 2ZM8 5.5V9M8 11v.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></template>
+  <template id="deny-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m4 4 8 8" stroke="currentColor" stroke-width="1.5"/></svg></template>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigation and system status">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 5.7v5.5c0 5-3 8.6-8 11-5-2.4-8-6-8-11V5.7l8-3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="8.5" y="10.5" width="7" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 10.5V9a2 2 0 1 1 4 0v1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span><strong>Buttersauce</strong><small>Vault</small></span>
+      </div>
+      <nav class="navigation" aria-label="Views">
+        <button class="nav-item is-active" data-view="vault" aria-current="page" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="6" width="14" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6V4.8a3.5 3.5 0 0 1 7 0V6M10 10v3" stroke="currentColor" stroke-width="1.5"/></svg><span>Vault</span></button>
+        <button class="nav-item" data-view="profiles" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5"/></svg><span>Profiles</span></button>
+        <button class="nav-item" data-view="ledger" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5"/></svg><span>Live ledger</span></button>
+        <button class="nav-item" data-view="alerts" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3 17.4 16H2.6L10 3ZM10 7v4M10 13.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Tripwire &amp; approvals</span><span id="alert-count" class="alert-count" hidden>0</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="health-group">
+          <div class="health-row"><span>License</span><span id="license-tier">Connecting</span></div>
+          <div id="license-detail" class="health-detail">Waiting for daemon</div>
+        </div>
+        <div class="health-group">
+          <div class="health-row"><span>Org policy</span><span id="org-status">—</span></div>
+          <div id="org-detail" class="health-detail" hidden></div>
+        </div>
+        <div class="health-group">
+          <div class="health-row"><span>Bubblewrap</span><span id="bwrap-status">—</span></div>
+        </div>
+        <div class="health-group">
+          <div class="health-row"><span>SIEM</span><span><span id="siem-dot" class="status-dot neutral"></span> <span id="siem-status">—</span></span></div>
+          <div id="siem-detail" class="health-detail" hidden></div>
+        </div>
+        <label class="theme-control" for="theme"><span>Appearance</span><select id="theme"><option value="obsidian">Obsidian</option><option value="light">Light</option><option value="high-contrast">High contrast</option></select></label>
+        <div class="connection"><span id="connection-dot" class="status-dot neutral"></span><span id="connection-label">Connecting to daemon</span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="context-bar">
+        <h1 id="view-title">Vault</h1>
+        <div class="context-actions"><span id="state-pill" class="state-pill neutral"><span class="status-dot neutral"></span> Connecting</span><button id="quick-unlock" class="button button-primary" type="button" hidden>Unlock vault</button><button id="quick-lock" class="button button-primary" type="button" hidden>Lock vault</button></div>
+      </header>
+      <div class="workspace-body">
+        <main id="main" class="main" tabindex="-1">
+          <div id="preview-banner" class="preview-banner" role="status" hidden><strong>Preview mode</strong> · Showing sample data outside Tauri; daemon controls are disabled. <a class="preview-back" href="../">← Product overview</a></div>
+          <div id="error" class="notice" role="alert" hidden></div>
+          <section id="vault" class="view">
+            <div class="toolbar">
+              <label class="sr-only" for="secret-search">Search secrets</label><input id="secret-search" class="search" type="search" placeholder="Search secrets">
+              <div id="secret-filter" class="segmented" role="group" aria-label="Filter secrets"><button type="button" data-secret-filter="all" aria-pressed="true">All</button><button type="button" data-secret-filter="ssh" aria-pressed="false">SSH</button><button type="button" data-secret-filter="api" aria-pressed="false">API</button></div>
+              <span id="secret-count" class="toolbar-summary">—</span>
+              <button id="open-import" class="button button-primary" type="button">+ Import</button>
+            </div>
+            <div class="table-wrap"><table class="data-table secrets-table"><colgroup><col class="col-name"><col class="col-type"><col class="col-scope"></colgroup><thead><tr><th>NAME</th><th>TYPE</th><th>SCOPE / FINGERPRINT</th></tr></thead><tbody id="secrets"></tbody></table></div>
+            <div id="secrets-empty" class="empty-state">Unlock the vault to view secret metadata.</div>
+          </section>
+          <section id="profiles" class="view" hidden>
+            <div class="section-bar"><h2>Built-in profiles</h2><span class="muted">Enforced by daemon · read only</span></div>
+            <div id="profile-list"></div>
+            <div class="section-bar"><h2>Organization policy</h2><span id="org-policy-badge" class="muted">None</span></div>
+            <div id="org-constraints" class="policy-details"></div>
+          </section>
+          <section id="ledger" class="view" hidden>
+            <div class="toolbar"><label class="sr-only" for="filter">Filter decisions</label><select id="filter"><option value="">All decisions</option><option value="tripwire">Tripwire</option><option value="deny">Denied</option><option value="inject">Injected</option><option value="scrub">Scrubbed</option></select><span id="ledger-summary" class="toolbar-summary">Hosts and paths are redacted</span><button id="verify" class="button" type="button">Verify chain</button><button id="export-audit" class="button" type="button">Export signed bundle</button><button id="show-backup" class="button" type="button">Export backup</button></div>
+            <form id="export-backup" class="inline-form" hidden>
+              <div class="inline-field"><label for="backup-vault-passphrase">Current vault passphrase</label><input id="backup-vault-passphrase" name="vault_passphrase" type="password" autocomplete="off" placeholder="Current vault passphrase" required></div>
+              <div class="inline-field"><label for="backup-passphrase">New backup passphrase</label><input id="backup-passphrase" name="export_passphrase" type="password" autocomplete="off" placeholder="Encrypt backup file with" required></div>
+              <div id="backup-approval-block" class="approval-sign-row" hidden>
+                <div class="approval-sign-field"><label for="backup-key-id">Paired approver key ID</label><input id="backup-key-id" name="backup_key_id" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="16-hex key ID"></div>
+                <button id="request-backup-challenge" class="button" type="button">1. Request challenge</button>
+                <button id="copy-backup-challenge" class="button" type="button" hidden>2. Copy challenge</button>
+                <div class="approval-sign-field"><label for="backup-signature">Ed25519 signature (128 hex)</label><input id="backup-signature" name="backup_signature" class="mono" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste 128-hex signature"></div>
+                <input id="backup-challenge-id" name="backup_challenge_id" type="hidden">
+                <span id="backup-approval-status" class="approval-status" role="status" aria-live="polite">Request a backup challenge, sign it with your paired Ed25519 key, then paste the signature.</span>
+              </div>
+              <button class="button button-primary" type="submit">Save encrypted backup</button>
+              <button id="cancel-backup" class="button" type="button">Cancel</button>
+            </form>
+            <div id="verify-result" class="inline-result" role="status" aria-live="polite"></div><div id="export-result" class="inline-result" role="status" aria-live="polite"></div>
+            <div class="table-wrap"><table class="data-table ledger-table"><thead><tr><th>TIME</th><th>EVENT</th><th>PROFILE</th><th>DESTINATION</th><th>DETAIL</th></tr></thead><tbody id="rows"></tbody></table></div>
+            <div id="ledger-empty" class="empty-state">No matching ledger events.</div>
+          </section>
+          <section id="alerts" class="view" hidden>
+            <div class="toolbar"><span class="toolbar-summary">Tripwire kills are immediate and cannot be overridden.</span><button id="drill" class="button button-primary" type="button">Run drill</button></div>
+            <div id="drill-result" class="inline-result receipt" role="status" aria-live="polite"></div>
+            <div class="section-bar"><h2>Pending approvals</h2><span id="pending-count" class="muted">0 pending</span></div>
+            <div class="section-note">
+              <p>Sessions started with <code>bsv run --require-approval</code> pause until verified by an enrolled Ed25519 approver key. Same-user auto-approval is disabled.</p>
+              <ol class="approval-steps">
+                <li>Copy the canonical challenge below and inspect the command, hosts, repository, and intent SHA-256 on your separate signing device or key tool.</li>
+                <li>Sign the copied <code>bsv-approval-v1</code> payload with your paired Ed25519 private key.</li>
+                <li>Paste the key ID and 128-character hex signature to allow, or click <strong>Deny</strong> locally.</li>
+              </ol>
+            </div>
+            <ul id="pending" class="approval-list"></ul><div id="pending-empty" class="empty-state">No pending approvals. Use <code>bsv run --require-approval</code> to gate high-impact sessions.</div>
+            <div class="section-bar"><h2>Security activity</h2><span class="muted">Tripwire kills and policy denials</span></div>
+            <ul id="alert-rows" class="activity-list"></ul><div id="alerts-empty" class="empty-state">No recent security events.</div>
+          </section>
+        </main>
+        <aside id="drawer" class="drawer" aria-label="Secret details" hidden>
+          <div class="drawer-heading"><h2 id="drawer-title" tabindex="-1">Secret details</h2><button id="close-drawer" class="button button-quiet" type="button" aria-label="Close panel">×</button></div>
+          <div id="inspector-panel" class="drawer-content" hidden>
+            <dl class="details">
+              <dt>Name</dt><dd id="inspector-name"></dd>
+              <dt>Type</dt><dd id="inspector-kind"></dd>
+              <dt>Allowed hosts / scope</dt><dd id="inspector-scope" class="mono"></dd>
+              <dt id="inspector-fp-label" hidden>Key fingerprint</dt><dd id="inspector-fp" class="mono" hidden></dd>
+            </dl>
+            <p id="inspector-hint" class="drawer-note">Secret values stay inside <code>buttersauce-vaultd</code> and are never sent to this window.</p>
+            <div class="drawer-actions">
+              <button id="copy-command" class="button" type="button">Copy CLI delete</button>
+              <button id="delete-secret" class="button button-danger" type="button">Delete secret</button>
+            </div>
+            <form id="delete-secret-form" class="stack-form" hidden>
+              <label for="delete-vault-passphrase">Current vault passphrase</label><input id="delete-vault-passphrase" name="delete_vault_passphrase" type="password" autocomplete="off" placeholder="Confirm vault passphrase" required>
+              <div id="delete-approval-block" class="stack-form" hidden>
+                <label for="delete-key-id">Paired approver key ID</label><input id="delete-key-id" name="delete_key_id" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="16-hex key ID">
+                <div class="drawer-actions">
+                  <button id="request-delete-challenge" class="button" type="button">1. Request challenge</button>
+                  <button id="copy-delete-challenge" class="button" type="button" hidden>2. Copy challenge</button>
+                </div>
+                <label for="delete-signature">Ed25519 signature (128 hex)</label><input id="delete-signature" name="delete_signature" class="mono" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste 128-hex signature">
+                <input id="delete-challenge-id" name="delete_challenge_id" type="hidden">
+                <span id="delete-approval-status" class="approval-status" role="status" aria-live="polite">Request a delete challenge, sign with your paired Ed25519 key, then paste the signature.</span>
+              </div>
+              <div class="form-actions">
+                <button class="button button-danger" type="submit">Confirm delete</button>
+                <button id="cancel-delete" class="button" type="button">Cancel</button>
+              </div>
+            </form>
+            <div id="inspector-result" class="inline-result" role="status" aria-live="polite"></div>
+          </div>
+          <div id="import-panel" class="drawer-content" hidden>
+            <p class="drawer-note">Sent one-way over local IPC to <code>buttersauce-vaultd</code> and cleared immediately from this window.</p>
+            <form id="import" class="stack-form">
+              <label for="import-name">Name</label><input id="import-name" name="import_name" autocomplete="off" placeholder="e.g. openai-work" required>
+              <label for="import-kind">Kind</label><select id="import-kind" name="import_kind"><option value="github">GitHub token</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option><option value="generic">Generic</option></select>
+              <label for="import-value">Secret value</label><input id="import-value" name="import_value" type="password" autocomplete="off" placeholder="Paste API key or token" required>
+              <p class="field-hint">For single-repo GitHub Apps or SSH keys, run <code>bsv import-github-app</code> or <code>bsv import ssh</code> in a terminal.</p>
+              <div class="form-actions"><button class="button button-primary" type="submit">Import secret</button></div>
+            </form>
+          </div>
+          <div id="unlock-panel" class="drawer-content" hidden>
+            <p class="drawer-note">Passphrase is sent one-way to the local daemon and cleared from this window immediately.</p>
+            <form id="unlock" class="stack-form">
+              <label for="passphrase">Vault passphrase</label><input id="passphrase" name="passphrase" type="password" autocomplete="off" placeholder="Enter vault passphrase" required>
+              <div class="form-actions"><button class="button button-primary" type="submit">Unlock vault</button></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

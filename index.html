@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Buttersauce Vault is a Linux-first local credential broker. Agents receive placeholder credentials; a separate-UID daemon injects real credentials only into policy-allowed requests.">
   <meta name="theme-color" content="#f3f0e7">
-  <meta property="og:title" content="Buttersauce Vault — The agent gets authority. Not the credential.">
+  <meta property="og:title" content="Buttersauce Vault — Your agent needs access. Not your token.">
   <meta property="og:description" content="A Linux-first local credential broker for AI coding agents and developer tools.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/buttersauce-logo.png">
-  <title>Buttersauce Vault — The agent gets authority. Not the credential.</title>
+  <title>Buttersauce Vault — Your agent needs access. Not your token.</title>
   <link rel="icon" href="assets/buttersauce.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -28,10 +28,11 @@
         <span class="sr-only">Toggle menu</span>
       </button>
       <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
-        <a href="#product">How it works</a>
+        <a href="#desktop">Product</a>
+        <a href="#boundary">How it works</a>
         <a href="#security">Security</a>
         <a href="#boundaries">Boundaries</a>
-        <a class="nav-status" href="#release"><span></span> Linux</a>
+        <span class="nav-status"><span></span> Linux</span>
       </nav>
     </div>
   </header>
@@ -40,13 +41,13 @@
     <section class="hero shell">
       <div class="hero-copy">
         <p class="meta">Local credential broker <span>/</span> Linux</p>
-        <h1>The agent gets authority.<br><span>Not the credential.</span></h1>
-        <p class="hero-intro">Buttersauce Vault is a local credential broker for AI coding agents and developer tools. The agent receives a placeholder. A separate-UID daemon evaluates the request, then injects real authority only where policy allows.</p>
+        <h1>Your agent needs access.<br><span>Not your token.</span></h1>
+        <p class="hero-intro">Give the agent a stand-in. Keep the real credential with a local broker that can inspect the request before GitHub, LLM, or package services receive it.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#product">Inspect the request flow <span aria-hidden="true">↓</span></a>
-          <a class="button text-button" href="#security">Read the security model <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="preview/">Open interactive preview <span aria-hidden="true">↗</span></a>
+          <a class="button text-button" href="#desktop">See the desktop app <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">v1 scope: one human, one Linux host. No hosted vault or phone-home backend. This reduces agent blast radius; it does not secure a compromised host.</p>
+        <p class="hero-note">Separate-UID custody · Bubblewrap network isolation · No hosted vault or phone-home backend</p>
       </div>
 
       <figure class="product-shot hero-shot">
@@ -55,7 +56,7 @@
           <span class="preview-label"><i></i> Preview Mode</span>
         </div>
         <img src="assets/marketing/desktop-vault.png" alt="Buttersauce Vault desktop showing sample secret metadata in Preview Mode" width="1440" height="900">
-        <figcaption>Real desktop UI. Preview Mode uses sample data and disables daemon actions.</figcaption>
+        <figcaption>Actual desktop UI captured in Preview Mode with sample data. Daemon controls are disabled in this view.</figcaption>
       </figure>
     </section>
 
@@ -68,35 +69,35 @@
       </div>
     </section>
 
-    <section id="product" class="dark-section section">
+    <section id="boundary" class="dark-section section">
       <div class="shell">
         <div class="section-intro">
-          <p class="meta">How it works</p>
-          <h2>One controlled path.<br>No hosted credential layer.</h2>
-          <p>The daemon becomes the only place where real authority meets the network. Everything else works with substitutes, policy, and evidence.</p>
+          <p class="meta">The request boundary</p>
+          <h2>Use the service.<br>Don’t expose the key.</h2>
+          <p>The agent gets a placeholder it can use in normal commands. The broker keeps the real credential, checks the request, and places authority on only the allowed outbound connection.</p>
         </div>
 
         <div class="process">
           <article>
             <span class="step">01</span>
-            <h3>Wrap the workload</h3>
-            <p>The agent, MCP server, package script, or CLI runs with an unshared network namespace and a phantom token.</p>
+            <h3>Hand it a stand-in</h3>
+            <p>The wrapped agent, MCP server, or CLI sees a format-preserving phantom instead of the production credential.</p>
             <code>bsv run --profile github -- &lt;command&gt;</code>
           </article>
           <article>
             <span class="step">02</span>
-            <h3>Broker the request</h3>
-            <p><code>buttersauce-vaultd</code> validates the host, method, path, repository, and session intent before exchanging any credential.</p>
+            <h3>Judge the request</h3>
+            <p><code>buttersauce-vaultd</code> checks host, method, path, repository, and session intent at the network boundary.</p>
             <code>policy.match(request) → allow</code>
           </article>
           <article>
             <span class="step">03</span>
-            <h3>Record the consequence</h3>
-            <p>Supported reflected encodings are scrubbed on return. An out-of-policy request can trip the session, unlink the proxy, terminate the process tree, and write a receipt.</p>
+            <h3>Put authority on one wire</h3>
+            <p>The real credential is substituted only for an allowed outbound request. Responses are scrubbed and decisions enter the local audit chain.</p>
             <code>tripwire → deny → kill → chain</code>
           </article>
         </div>
-        <div class="showcase">
+        <div id="desktop" class="showcase">
           <div class="showcase-copy">
             <p class="meta">Inside the desktop companion</p>
             <h2>The controls match the security model.</h2>
@@ -118,6 +119,30 @@
             </figure>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="comparison-section section">
+      <div class="shell">
+        <div class="comparison-head">
+          <div>
+            <p class="meta">Why a broker is different</p>
+            <h2>A sandbox alone does not solve credential custody.</h2>
+          </div>
+          <p>Comparison baseline: a typical same-user `.env` setup, a sandbox-only wrapper that does not add a credential broker, and Buttersauce Vault. Specific tools vary by configuration.</p>
+        </div>
+        <div class="comparison-table">
+          <div class="comparison-row comparison-header">
+            <span>Typical control</span><strong>Plain <code>.env</code></strong><strong>Sandbox only</strong><strong>Buttersauce Vault</strong>
+          </div>
+          <div class="comparison-row"><span>Agent holds a real credential</span><strong>Yes</strong><strong>Usually</strong><strong>No</strong></div>
+          <div class="comparison-row"><span>Direct egress is isolated</span><strong>No</strong><strong>Yes</strong><strong>Yes</strong></div>
+          <div class="comparison-row"><span>Credential is injected after policy</span><strong>No</strong><strong>No</strong><strong>Yes</strong></div>
+          <div class="comparison-row"><span>Host, method, path, and repo checks</span><strong>No</strong><strong>Varies</strong><strong>Yes</strong></div>
+          <div class="comparison-row"><span>Reflected secret scrubbing</span><strong>No</strong><strong>Varies</strong><strong>Supported encodings</strong></div>
+          <div class="comparison-row"><span>Tripwire process teardown</span><strong>No</strong><strong>No</strong><strong>Yes</strong></div>
+        </div>
+        <p class="comparison-note">The broker is designed for one human on a Linux workstation. It is not a replacement for host hardening or provider-side account and App permissions.</p>
       </div>
     </section>
 
@@ -172,8 +197,8 @@
       <div class="shell boundaries-grid">
         <div class="section-intro">
           <p class="meta">Important limits</p>
-          <h2>Know where the boundary ends.</h2>
-          <p>Security products are credible when they state the conditions under which their protections do not apply.</p>
+          <h2>The boundary should be easy to understand.</h2>
+          <p>Know what the broker protects, what your provider still controls, and where Linux host hardening remains your responsibility.</p>
         </div>
         <div class="boundary-list">
           <article><span>01</span><h3>Not a compromised-root defense</h3><p>Root-equivalent privileges, a compromised daemon account, passwordless sudo, or the Docker group sit outside this Unix boundary.</p></article>
@@ -192,7 +217,7 @@
         </div>
         <div class="release-list">
           <p>Run the real tools you already use behind a local broker that limits what the process can read and where authority can go.</p>
-          <a href="#security">Review the security model <span aria-hidden="true">↗</span></a>
+          <a href="preview/">Open the interactive preview <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -208,7 +233,8 @@
         <p>Local credential custody for AI agents and Linux workflows.</p>
       </div>
       <div class="footer-links">
-        <a href="#product">Product</a>
+        <a href="#desktop">Product</a>
+        <a href="preview/">Preview</a>
         <a href="#security">Security</a>
         <a href="#boundaries">Boundaries</a>
       </div>
