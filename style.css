@@ -203,6 +203,8 @@ p, h1, h2, h3 { margin-top: 0; }
   .comparison-head { grid-template-columns: 1fr; gap: 30px; }
   .origin-layout { grid-template-columns: 1fr; gap: 60px; }
   .security-layout, .boundaries-grid { grid-template-columns: 1fr; gap: 60px; }
+  .release-layout { grid-template-columns: 1fr; gap: 40px; }
+  .release-list { max-width: 680px; }
   .sticky-intro { position: static; }
 }
 
