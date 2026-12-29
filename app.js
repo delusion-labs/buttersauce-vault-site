@@ -15,43 +15,44 @@ nav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// Interactive Desktop Companion 4-tab viewer
-const tabs = Array.from(document.querySelectorAll(".viewer-tab"));
-const panels = Array.from(document.querySelectorAll(".viewer-panel"));
+// Accessible tab switcher (shared by Vault desktop showcase and IDE showcase)
+document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs
+    .map((tab) => document.getElementById(tab.getAttribute("aria-controls") || ""))
+    .filter(Boolean);
 
-function activateTab(targetTab) {
-  const key = targetTab.dataset.tab;
-  tabs.forEach((tab) => {
-    const active = tab === targetTab;
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
-  panels.forEach((panel) => {
-    const active = panel.id === `panel-${key}`;
-    panel.classList.toggle("active", active);
-    panel.hidden = !active;
-  });
-}
+  function activate(target) {
+    tabs.forEach((tab) => {
+      const selected = tab === target;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    const targetId = target.getAttribute("aria-controls");
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== targetId;
+    });
+  }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => activateTab(tab));
-  tab.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      const next = tabs[(index + 1) % tabs.length];
-      activateTab(next);
-      next.focus();
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      const prev = tabs[(index - 1 + tabs.length) % tabs.length];
-      activateTab(prev);
-      prev.focus();
-    }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        const next = tabs[(index + 1) % tabs.length];
+        activate(next);
+        next.focus();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+        activate(prev);
+        prev.focus();
+      }
+    });
   });
 });
 
-// One-click copy for CLI quickstart commands
+// One-click clipboard copy for CLI snippets
 document.querySelectorAll(".copy-btn").forEach((button) => {
   button.addEventListener("click", async () => {
     const targetId = button.getAttribute("data-copy-target");
@@ -59,10 +60,10 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
     if (!target) return;
     try {
       await navigator.clipboard.writeText(target.textContent || "");
-      const original = button.textContent;
+      const prev = button.textContent;
       button.textContent = "Copied";
       setTimeout(() => {
-        button.textContent = original;
+        button.textContent = prev;
       }, 1800);
     } catch {
       button.textContent = "Select & copy";

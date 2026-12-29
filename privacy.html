@@ -3,40 +3,41 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Privacy Notice — Buttersauce Vault</title>
+    <title>Privacy Notice | Buttersauce Vault</title>
+    <link rel="canonical" href="https://buttersauce.dev/privacy.html">
     <link rel="icon" href="assets/buttersauce.svg" type="image/svg+xml">
     <link rel="stylesheet" href="legal.css">
   </head>
   <body>
     <header>
-      <a class="back" href="index.html">← Buttersauce Vault</a>
+      <a class="back" href="index.html">Back to Buttersauce Vault</a>
       <span>Delusion Labs · Privacy Notice</span>
     </header>
     <main>
       <p class="eyebrow">Data Handling &amp; GDPR</p>
       <h1>Privacy Notice</h1>
-      <p class="lead">What data is—and is not—processed by the static website, checkout, offline license delivery, and the local Linux software.</p>
-      <p class="meta-line">Last updated: December 29, 2026 · Data Controller: <strong>Frederico Fernando Murino Nogueira (Delusion Labs)</strong>, San Leucio del Sannio (BN), Italy · Privacy &amp; Support: <a href="mailto:delusionlaboratories@gmail.com">delusionlaboratories@gmail.com</a> · PEC: <code>fredmurino@pec.it</code></p>
+      <p class="lead">What data is and is not processed by buttersauce.dev, Polar checkout, offline license delivery, and the local Linux software.</p>
+      <p class="meta-line">Last updated: December 29, 2026 · Data Controller: <strong>Delusion Labs</strong> (Italy, EU) · Privacy &amp; Support: <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a></p>
 
       <h2>1. Local software (zero telemetry)</h2>
-      <p>Buttersauce Vault runs strictly on your Linux host. Vault databases, passphrases, GitHub App private keys, Ed25519 approver keys, and audit logs stay local under <code>_bsvault</code> custody. The software sends no analytics, crash telemetry, license phone-home calls, or credential data to Delusion Labs. Outbound network connections go only to endpoints you explicitly allow in your session policy (such as GitHub or your configured LLM/package hosts).</p>
+      <p>Buttersauce Vault runs strictly on your Linux workstation. Vault databases, passphrases, GitHub App private keys, Ed25519 approver keys, and audit logs remain local under <code>_bsvault</code> custody. The software sends no analytics, crash telemetry, license phone-home calls, or credential data to Delusion Labs. Outbound network connections go only to endpoints explicitly permitted by your session policy.</p>
 
-      <h2>2. Static website</h2>
-      <p>This website sets no advertising cookies, runs no third-party tracking scripts, and collects no form submissions. The static hosting provider (GitHub Pages or Cloudflare Pages) processes standard HTTP request metadata (IP address, user agent, timestamp) strictly for content delivery, DDoS protection, and transport security under its own privacy notice.</p>
+      <h2>2. Static website (buttersauce.dev)</h2>
+      <p>This website sets no advertising cookies, loads no third-party font CDNs or tracking scripts, and stores no form submissions. The static hosting and DNS provider (Cloudflare / GitHub Pages) processes standard HTTP request metadata (IP address, user agent, timestamp) strictly for content delivery, DDoS mitigation, and transport security under its own privacy notice.</p>
 
-      <h2>3. Purchases &amp; Merchant of Record (Polar)</h2>
-      <p>When you purchase a Pro license, Team license, or Setup engagement, Polar (acting as Merchant of Record) and its payment/payout processors (such as Stripe) process checkout, billing, tax/VAT, anti-fraud, and payment details under their own privacy policies. Delusion Labs never receives or stores full payment-card numbers.</p>
+      <h2>3. Purchases and Merchant of Record (Polar)</h2>
+      <p>When you purchase a Pro license, Team license, or Enterprise deployment engagement, Polar (acting as Merchant of Record) and its payment processors (such as Stripe) process checkout, billing, VAT/tax, anti-fraud, and payment details under their own privacy notices. Delusion Labs never receives or stores full payment-card numbers.</p>
 
-      <h2>4. Offline license fulfillment &amp; support</h2>
-      <p>To generate and deliver your offline-signed license file and handle support or refund requests, Delusion Labs processes only the minimum order record needed: order ID, purchaser name/organization (as shown on the license holder field), email address, purchased tier/term, license ID, issuance timestamp, and support correspondence. Do not send real API tokens, private keys, or production vault backups over email.</p>
+      <h2>4. Offline license fulfillment and support</h2>
+      <p>To generate and deliver your offline-signed license file and handle support or refund requests, Delusion Labs processes only the minimum order record required: order ID, purchaser or organization name (for the license holder field), email address, purchased tier and term, license ID, issuance timestamp, and support correspondence. Never send real API tokens, private keys, or production vault backups over email.</p>
 
-      <h2>5. Lawful bases, retention &amp; GDPR rights</h2>
-      <p>Order and fulfillment records are processed under GDPR Art. 6(1)(b) (contract performance) and Art. 6(1)(c) (Italian/EU tax and accounting obligations, typically retained up to 10 years for fiscal records). Support correspondence is deleted once resolved or upon request when no legal retention obligation applies.</p>
-      <p>Under the GDPR, you have the right to request access, rectification, erasure, restriction, portability, or to lodge a complaint with a supervisory authority (in Italy, the <em>Garante per la protezione dei dati personali</em>). Contact <a href="mailto:delusionlaboratories@gmail.com">delusionlaboratories@gmail.com</a> to exercise any right.</p>
+      <h2>5. Lawful bases, retention, and GDPR rights</h2>
+      <p>Order and fulfillment records are processed under GDPR Art. 6(1)(b) (contract performance) and Art. 6(1)(c) (Italian and EU tax and accounting obligations, typically retained up to 10 years for fiscal records). Support correspondence is deleted once resolved or upon request where no legal retention obligation applies.</p>
+      <p>Under the GDPR, you have the right to request access, rectification, erasure, restriction, portability, or to lodge a complaint with a supervisory authority (in Italy, the <em>Garante per la protezione dei dati personali</em>). Contact <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a> to exercise any right.</p>
 
       <nav class="legal-nav" aria-label="Legal navigation">
-        <a href="terms.html">← Terms of Use</a>
-        <a href="refunds.html">Refund Policy →</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="refunds.html">Refund Policy</a>
       </nav>
     </main>
   </body>
