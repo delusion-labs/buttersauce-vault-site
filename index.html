@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Buttersauce Vault gives AI agents real GitHub and LLM authority without exposing real secrets to the agent process.">
-  <meta name="theme-color" content="#080a0d">
-  <meta property="og:title" content="Buttersauce Vault — Authority without exposure">
+  <meta name="description" content="Buttersauce Vault gives AI agents GitHub and LLM authority without exposing production credentials to the agent process.">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta property="og:title" content="Buttersauce Vault — Secrets stay out. Work keeps moving.">
   <meta property="og:description" content="A Linux-first local credential broker for AI agents, MCP servers, and CLI workflows.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/buttersauce-logo.png">
-  <title>Buttersauce Vault — Authority without exposure</title>
+  <title>Buttersauce Vault — Secrets stay out. Work keeps moving.</title>
   <link rel="icon" href="assets/buttersauce.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -20,328 +20,254 @@
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="#" aria-label="Buttersauce Vault home">
-        <img class="brand-mark" src="assets/buttersauce.svg" alt="">
-        <span>Buttersauce <strong>Vault</strong></span>
+        <img src="assets/buttersauce.svg" alt="">
+        <span>Buttersauce<br><strong>Vault</strong></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span>
         <span class="sr-only">Toggle menu</span>
       </button>
       <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
-        <a href="#product">Product</a>
+        <a href="#product">How it works</a>
         <a href="#security">Security</a>
         <a href="#plans">Plans</a>
         <a href="#boundaries">Boundaries</a>
-        <a class="nav-cta" href="#release">Release status <span aria-hidden="true">↗</span></a>
+        <a class="nav-status" href="#release"><span></span> Pre-release</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero shell">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> Linux-first local credential custody</div>
-        <h1>Give agents authority.<br><span class="gradient-text">Never the real keys.</span></h1>
-        <p class="hero-lede">Buttersauce Vault puts production secrets behind a separate local trust boundary. Agents get scoped, temporary authority; your shell, environment, and working tree stay clear of the real credentials.</p>
+      <div class="hero-copy">
+        <p class="meta">Local credential broker <span>/</span> Linux</p>
+        <h1>Authority in.<br><span>Secrets stay out.</span></h1>
+        <p class="hero-intro">Run agents and CLIs with real GitHub and LLM access. Keep the real credentials in a separate local trust boundary.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#product">Explore the architecture <span aria-hidden="true">↓</span></a>
-          <a class="button ghost" href="#boundaries">Read the honest boundaries</a>
+          <a class="button primary" href="#product">See the request flow <span aria-hidden="true">↓</span></a>
+          <a class="button text-button" href="#boundaries">Read the security limits <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-note">
-          <span class="check" aria-hidden="true">✓</span>
-          <span>No SaaS backend. No phone-home vault. No secret in the agent process.</span>
-        </div>
+        <p class="hero-note">No SaaS custody. No cloud backend. No production secret in the agent process.</p>
       </div>
 
-      <div class="hero-visual reveal" data-delay="1">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="console-card">
-          <div class="console-bar">
-            <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>developer@linux ~</span>
-            <span class="terminal-state"><i></i> protected</span>
-          </div>
-          <div class="console-body">
-            <div class="command"><span>$</span> bsv run --profile github -- gh pr create</div>
-            <div class="flow-line"></div>
-            <div class="secret-pair">
-              <div>
-                <span class="secret-label">AGENT PROCESS</span>
-                <code>ghp_bsv_7Qm••••••••</code>
-                <small>format-preserving phantom</small>
-              </div>
-              <div class="swap-icon" aria-hidden="true">⇄</div>
-              <div>
-                <span class="secret-label">DAEMON WIRE</span>
-                <code class="real-key">ghs_••••••••••••••</code>
-                <small>real, scoped installation token</small>
-              </div>
+      <div class="trace-panel" aria-label="A protected GitHub request trace">
+        <div class="trace-head">
+          <span>LIVE REQUEST TRACE</span>
+          <span class="trace-state"><i></i> protected</span>
+        </div>
+        <div class="trace-command">
+          <span>$</span>
+          <code>bsv run --profile github -- gh pr create</code>
+        </div>
+        <div class="trace-grid">
+          <section>
+            <p class="trace-label">01 / DEVELOPER PROCESS</p>
+            <h2>Phantom credential</h2>
+            <div class="token-box">
+              <code>ghp_bsv_8X••••••••</code>
+              <span>safe format substitute</span>
             </div>
-            <div class="policy-result">
-              <span class="policy-icon" aria-hidden="true">✓</span>
-              <div><strong>Policy matched</strong><small>api.github.com · allowed repo · POST</small></div>
-              <span class="policy-pill">200</span>
-            </div>
-            <div class="audit-line"><span>HASH-CHAIN RECEIPT</span><code>3f8a…c19d</code></div>
-          </div>
+            <p>The agent receives a value that cannot authorize GitHub on its own.</p>
+          </section>
+          <div class="trace-divider"><span>policy check</span></div>
+          <section>
+            <p class="trace-label">02 / _BSVAULT DAEMON</p>
+            <h2>Scoped authority</h2>
+            <ul class="trace-checks">
+              <li><span>host</span><code>api.github.com</code><b>allow</b></li>
+              <li><span>repo</span><code>my-org/allowed-repo</code><b>allow</b></li>
+              <li><span>method</span><code>POST</code><b>allow</b></li>
+            </ul>
+          </section>
         </div>
-        <div class="floating-card custody-card">
-          <span class="floating-icon" aria-hidden="true">⌁</span>
-          <div><strong>Separate UID</strong><small>_bsvault owns protected state</small></div>
-        </div>
-        <div class="floating-card tripwire-card">
-          <span class="floating-icon stop" aria-hidden="true">×</span>
-          <div><strong>Tripwire armed</strong><small>Process tree can be terminated</small></div>
+        <div class="trace-footer">
+          <div><span>OUTBOUND</span><strong>ghs_••••••••••••</strong></div>
+          <div><span>RESULT</span><strong class="success">201 Created</strong></div>
+          <div><span>AUDIT</span><strong>receipt 3f8a…c19d</strong></div>
         </div>
       </div>
     </section>
 
-    <section class="signal-strip" aria-label="Core guarantees">
-      <div class="shell signal-grid">
-        <div><strong>100% local</strong><span>encrypted vault custody</span></div>
-        <div><strong>Phantoms only</strong><span>inside agent processes</span></div>
-        <div><strong>Repo scoped</strong><span>GitHub App authority</span></div>
-        <div><strong>Fail closed</strong><span>when policy cannot decide</span></div>
-      </div>
-    </section>
-
-    <section id="product" class="section shell">
-      <div class="section-heading reveal">
-        <div class="eyebrow">One controlled path</div>
-        <h2>The secret moves.<br><span class="muted-heading">The agent never sees it.</span></h2>
-        <p>Wrap the tools you already use. The daemon exchanges a harmless phantom for real authority only after the request matches host, method, path, and repository policy.</p>
-      </div>
-
-      <div class="architecture reveal">
-        <article class="architecture-card agent">
-          <div class="arch-number">01</div>
-          <div class="arch-icon"><span>&gt;_</span></div>
-          <h3>Agent workspace</h3>
-          <p>Your coding agent, MCP server, or CLI runs in a Bubblewrap-isolated process with a phantom token.</p>
-          <div class="code-chip">GH_TOKEN=ghp_bsv_•••</div>
-        </article>
-        <div class="flow-connector" aria-hidden="true"><span></span><i>UNIX</i></div>
-        <article class="architecture-card broker">
-          <div class="arch-number">02</div>
-          <div class="arch-icon lock-icon" aria-hidden="true"><span>◇</span></div>
-          <h3>Vault daemon</h3>
-          <p>A separate system UID owns protected state, evaluates policy, injects authority, and records evidence.</p>
-          <ul class="mini-list">
-            <li>Path + method policy</li>
-            <li>Repo scope</li>
-            <li>Response scrubbing</li>
-          </ul>
-        </article>
-        <div class="flow-connector" aria-hidden="true"><span></span><i>TLS</i></div>
-        <article class="architecture-card service">
-          <div class="arch-number">03</div>
-          <div class="arch-icon service-icon" aria-hidden="true"><span>⌘</span></div>
-          <h3>Approved service</h3>
-          <p>Only the allowlisted outbound request receives the real credential. Reflected secret bytes are scrubbed on return.</p>
-          <div class="service-nodes"><span>GitHub</span><span>LLM APIs</span><span>Packages</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="security" class="section security-section">
+    <section class="fact-row" aria-label="Product facts">
       <div class="shell">
-        <div class="section-heading centered reveal">
-          <div class="eyebrow">Built for hostile workloads</div>
-          <h2>Defense in depth.<br><span class="gradient-text">Boundaries in plain English.</span></h2>
-          <p>Not a trust-me security story. A layered design with explicit controls and explicit limits.</p>
+        <div><span>Custody</span><strong>Separate system UID</strong></div>
+        <div><span>Agent exposure</span><strong>Phantom credentials only</strong></div>
+        <div><span>GitHub App</span><strong>Single-repository scope</strong></div>
+        <div><span>Audit</span><strong>Hash-chained local ledger</strong></div>
+      </div>
+    </section>
+
+    <section id="product" class="dark-section section">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="meta">How it works</p>
+          <h2>One controlled path.<br>No hosted credential layer.</h2>
+          <p>The daemon becomes the only place where real authority meets the network. Everything else works with substitutes, policy, and evidence.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento wide reveal">
-            <div class="bento-copy">
-              <span class="feature-kicker">Separate custody</span>
-              <h3>Real keys do not live in the developer process.</h3>
-              <p>The `_bsvault` system user owns vault and audit state. Protected files are unavailable to the wrapped agent, while the child receives only a constrained substitute.</p>
-            </div>
-            <div class="uid-visual" aria-label="Separate user custody diagram">
-              <div class="uid-column">
-                <span>developer UID</span>
-                <div class="uid-process"><i></i><b>agent</b><code>phantom token</code></div>
-              </div>
-              <div class="uid-boundary"><span>SO_PEERCRED</span></div>
-              <div class="uid-column protected">
-                <span>_bsvault UID</span>
-                <div class="uid-process"><i></i><b>vaultd</b><code>real secrets</code></div>
-              </div>
-            </div>
+        <div class="process">
+          <article>
+            <span class="step">01</span>
+            <h3>Wrap the workload</h3>
+            <p>The agent, MCP server, package script, or CLI runs with an unshared network namespace and a phantom token.</p>
+            <code>bsv run --profile github -- &lt;command&gt;</code>
           </article>
-
-          <article class="bento reveal" data-delay="1">
-            <div class="bento-icon pulse" aria-hidden="true">⌁</div>
-            <span class="feature-kicker">Wire policy</span>
-            <h3>Authority is scoped at request time.</h3>
-            <p>Host, method, path, repository, and session intent are checked before a real credential can move.</p>
-            <div class="rule-stack">
-              <div><span>host</span><code>api.github.com</code><b>allow</b></div>
-              <div><span>repo</span><code>my-org/allowed-repo</code><b>allow</b></div>
-              <div><span>host</span><code>evil.example</code><b class="deny">deny</b></div>
-            </div>
+          <article>
+            <span class="step">02</span>
+            <h3>Broker the request</h3>
+            <p><code>buttersauce-vaultd</code> validates the host, method, path, repository, and session intent before exchanging any credential.</p>
+            <code>policy.match(request) → allow</code>
           </article>
-
-          <article class="bento reveal" data-delay="2">
-            <div class="bento-icon shield" aria-hidden="true">◇</div>
-            <span class="feature-kicker">Response scrubbing</span>
-            <h3>Reflected bytes are removed in stream.</h3>
-            <p>Raw, URL-encoded, and supported Base64 interiors are redacted across split chunks and streamed responses.</p>
-            <div class="stream-visual"><span>…token=ghs_</span><i></i><span>…</span><strong>[REDACTED]</strong><i></i><span>…</span></div>
-          </article>
-
-          <article class="bento wide tripwire-bento reveal">
-            <div class="bento-copy">
-              <span class="feature-kicker">Immediate consequence</span>
-              <h3>A suspicious request becomes a loud event.</h3>
-              <p>The daemon can drop the proxy, unlink the session socket, terminate the child process tree, and append a hash-chained receipt.</p>
-            </div>
-            <div class="tripwire-visual">
-              <div class="tripwire-ring"><span>TRIPWIRE</span><strong>ARMED</strong></div>
-              <div class="event-log">
-                <div><span>01</span><code>request denied</code></div>
-                <div><span>02</span><code>socket unlinked</code></div>
-                <div><span>03</span><code>process tree killed</code></div>
-                <div><span>04</span><code>receipt chained</code></div>
-              </div>
-            </div>
+          <article>
+            <span class="step">03</span>
+            <h3>Record the consequence</h3>
+            <p>Approved data is scrubbed on return. Suspicious use can unlink the proxy, terminate the process tree, and write a receipt.</p>
+            <code>tripwire → deny → kill → chain</code>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="proof-section section shell">
-      <div class="proof-copy reveal">
-        <div class="eyebrow">Evidence over adjectives</div>
-        <h2>Designed to be tested,<br>not merely marketed.</h2>
-        <p>Release gates cover package installation, second-user denial, policy bypasses, streamed-secret reflection, GitHub App scope, and desktop approval flows.</p>
-        <a class="text-link" href="#boundaries">Review the exact boundaries <span aria-hidden="true">→</span></a>
+    <section id="security" class="section paper-section">
+      <div class="shell security-layout">
+        <div class="section-intro sticky-intro">
+          <p class="meta">Security model</p>
+          <h2>Designed as a boundary, not a promise.</h2>
+          <p>Each layer answers one concrete question: who holds the key, what can request it, what is allowed on the wire, and what happens when the answer is no.</p>
+        </div>
+
+        <div class="security-list">
+          <article>
+            <div class="security-index">01</div>
+            <div><h3>Separate Unix custody</h3><p>The <code>_bsvault</code> system user owns vault and audit state. The wrapped process receives phantoms rather than production secret bytes.</p></div>
+            <span class="security-tag">Custody</span>
+          </article>
+          <article>
+            <div class="security-index">02</div>
+            <div><h3>Wire-time policy</h3><p>Host, method, path, and repository rules are applied at the outbound request, before real GitHub or LLM authority is placed on the wire.</p></div>
+            <span class="security-tag">Policy</span>
+          </article>
+          <article>
+            <div class="security-index">03</div>
+            <div><h3>Streamed response scrubbing</h3><p>Raw, URL-encoded, and supported Base64 interior matches are redacted across split chunks, SSE drops, and streamed responses.</p></div>
+            <span class="security-tag">Redaction</span>
+          </article>
+          <article>
+            <div class="security-index">04</div>
+            <div><h3>Paired-device intent</h3><p>Protected mutations and opted-in operations use single-use, canonical Ed25519 approval challenges with bounded lifetimes.</p></div>
+            <span class="security-tag">Approval</span>
+          </article>
+          <article>
+            <div class="security-index">05</div>
+            <div><h3>Auditable failure</h3><p>Decisions can enter a SHA-256 hash chain. A tripwire can drop the socket and terminate the associated child process tree.</p></div>
+            <span class="security-tag">Evidence</span>
+          </article>
+        </div>
       </div>
-      <div class="proof-grid reveal" data-delay="1">
-        <div class="proof-number"><strong>01</strong><span>UID boundary</span><small>developer and daemon custody</small></div>
-        <div class="proof-number"><strong>0</strong><span>Cloud backend</span><small>for vault operation</small></div>
-        <div class="proof-number"><strong>60s</strong><span>Approval TTL</span><small>single-use signed challenge</small></div>
-        <div class="proof-number"><strong>∞</strong><span>Core backups</span><small>free across license states</small></div>
+    </section>
+
+    <section class="proof-band">
+      <div class="shell proof-grid">
+        <div><strong>0</strong><span>cloud custody services</span></div>
+        <div><strong>0600</strong><span>protected state permissions</span></div>
+        <div><strong>60s</strong><span>maximum approval lifetime</span></div>
+        <div><strong>1</strong><span>GitHub repository per App token</span></div>
       </div>
     </section>
 
     <section id="plans" class="section plans-section">
       <div class="shell">
-        <div class="section-heading centered reveal">
-          <div class="eyebrow">Clear upgrade path</div>
-          <h2>Secure the core.<br><span class="muted-heading">Buy only the workflow you need.</span></h2>
-          <p>Commercial plans are planned for the public release. Final entitlement, term, and delivery details remain subject to release verification.</p>
+        <div class="section-intro plans-intro">
+          <p class="meta">Plans at public release</p>
+          <h2>A free core. Commercial terms follow the workflow.</h2>
+          <p>Pricing is proposed. Final entitlements and service commitments are checked against the release build before checkout is enabled.</p>
         </div>
 
-        <div class="pricing-grid">
-          <article class="price-card reveal">
-            <div class="plan-label">Core</div>
-            <div class="price"><strong>$0</strong><span>forever</span></div>
-            <p>The local security foundation for one developer.</p>
-            <ul>
-              <li>Encrypted local vault</li>
-              <li>Phantom credential proxy</li>
-              <li>Bubblewrap isolation</li>
-              <li>Tripwire and local audit</li>
-              <li>Encrypted backup and restore</li>
-            </ul>
-            <span class="button full secondary-button">Available with release</span>
-          </article>
+        <div class="plan-table">
+          <div class="plan-row plan-head">
+            <span>Plan</span><span>Core</span><span>Pro</span><span>Team</span>
+          </div>
+          <div class="plan-row">
+            <span>Price</span><strong>Free</strong><strong>$99 / year</strong><strong>$499 / year</strong>
+          </div>
+          <div class="plan-row">
+            <span>Encrypted local vault</span><b>Included</b><b>Included</b><b>Included</b>
+          </div>
+          <div class="plan-row">
+            <span>Sandbox, tripwire, local audit</span><b>Included</b><b>Included</b><b>Included</b>
+          </div>
+          <div class="plan-row">
+            <span>Signed audit export</span><b>—</b><b>Included</b><b>Included</b>
+          </div>
+          <div class="plan-row">
+            <span>Commercial allowance</span><b>—</b><b>1 developer</b><b>Up to 10 proposed</b>
+          </div>
+          <div class="plan-row">
+            <span>Support</span><b>Community</b><b>Standard</b><b>Priority email proposed</b>
+          </div>
+          <div class="plan-row plan-status">
+            <span>Status</span><b>Available with release</b><b>Checkout pending</b><b>Terms pending</b>
+          </div>
+        </div>
+        <p class="plan-note">Team seats are a proposed contractual limit today; the binary does not automatically enforce seat count.</p>
+      </div>
+    </section>
 
-          <article class="price-card featured reveal" data-delay="1">
-            <div class="popular-label">For individual operators</div>
-            <div class="plan-label">Pro</div>
-            <div class="price"><strong>$99</strong><span>/ year</span></div>
-            <p>Commercial assurance around signed compliance evidence.</p>
-            <ul>
-              <li>Everything in Core</li>
-              <li>Signed audit and forensic export</li>
-              <li>Offline Ed25519 license</li>
-              <li>One-developer commercial term</li>
-            </ul>
-            <span class="button full primary">Checkout at public launch</span>
-          </article>
-
-          <article class="price-card reveal" data-delay="2">
-            <div class="plan-label">Team</div>
-            <div class="price"><strong>$499</strong><span>/ year</span></div>
-            <p>A commercial package for coordinated internal rollout.</p>
-            <ul>
-              <li>Everything in Core</li>
-              <li>Proposed allowance for 10 developers</li>
-              <li>Bounded priority email support</li>
-              <li>Organization-policy assistance</li>
-              <li>Seat limit stated by contract, not enforced by code today</li>
-            </ul>
-            <span class="button full secondary-button">Terms finalized before sale</span>
-          </article>
+    <section id="boundaries" class="section boundaries-section">
+      <div class="shell boundaries-grid">
+        <div class="section-intro">
+          <p class="meta">Important limits</p>
+          <h2>Know where the boundary ends.</h2>
+          <p>Security products are credible when they state the conditions under which their protections do not apply.</p>
+        </div>
+        <div class="boundary-list">
+          <article><span>01</span><h3>Not a compromised-root defense</h3><p>Root-equivalent privileges, a compromised daemon account, passwordless sudo, or the Docker group sit outside this Unix boundary.</p></article>
+          <article><span>02</span><h3>Not a history scrubber</h3><p>Credentials already committed to local Git object history or left in plaintext elsewhere must be rotated and removed separately.</p></article>
+          <article><span>03</span><h3>Strongest with a GitHub App</h3><p>PAT mode blocks GraphQL in v1. Raw SSH carries no repository metadata. GitHub App HTTPS mode is the recommended repository-scoped path.</p></article>
+          <article><span>04</span><h3>Linux, one human, explicit dependencies</h3><p>v1 targets systemd, Bubblewrap 0.12.0 or newer, and a single human developer per protected host.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="boundaries" class="section shell boundaries-section">
-      <div class="section-heading reveal">
-        <div class="eyebrow">Honest by design</div>
-        <h2>Know exactly what<br>this tool does not promise.</h2>
-      </div>
-      <div class="boundaries-grid">
-        <article class="boundary reveal">
-          <span>01</span>
-          <div><h3>It is not a root-compromise boundary.</h3><p>A compromised root account, daemon account, passwordless sudo path, or equivalent host privilege sits outside the Unix trust model.</p></div>
-        </article>
-        <article class="boundary reveal">
-          <span>02</span>
-          <div><h3>It cannot erase plaintext you already left behind.</h3><p>Old `.env` files or credentials committed into local Git object history must be rotated and handled separately.</p></div>
-        </article>
-        <article class="boundary reveal">
-          <span>03</span>
-          <div><h3>GitHub App mode is the strong repo boundary.</h3><p>REST, HTTPS git, and GraphQL scope are designed around a real single-repository installation token. PAT and raw SSH modes have documented limits.</p></div>
-        </article>
-        <article class="boundary reveal">
-          <span>04</span>
-          <div><h3>v1 is a one-human Linux host.</h3><p>Current packaging targets Linux, systemd, Bubblewrap 0.12.0 or newer, and a single human developer per protected vault.</p></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="release" class="section release-section">
-      <div class="shell">
-        <div class="release-card reveal">
-          <div>
-            <div class="eyebrow"><span class="status-dot amber"></span> Public release gate</div>
-            <h2>Polished product.<br>Uncompromising launch.</h2>
-            <p>The site is ready to preview. The release waits on clean CI, matched packages, a Debian 13.8 VM receipt, real two-repository GitHub App proof, reviewed legal terms, and a completed checkout-to-license test.</p>
-          </div>
-          <div class="release-status">
-            <div><span>Local site preview</span><b class="complete">Ready</b></div>
-            <div><span>Public release artifacts</span><b>Pending</b></div>
-            <div><span>Legal and checkout</span><b>Review required</b></div>
-            <div><span>CI release SHA</span><b>Blocked</b></div>
-          </div>
+    <section id="release" class="release-section">
+      <div class="shell release-layout">
+        <div>
+          <p class="meta">Current release status</p>
+          <h2>Proof before<br>promotion.</h2>
+        </div>
+        <div class="release-list">
+          <p>v1.0 is released only after the product, package, and scope claims are demonstrated in a clean environment.</p>
+          <div><span>Clean release CI</span><strong>Required</strong></div>
+          <div><span>Matched headless + desktop packages</span><strong>Required</strong></div>
+          <div><span>Saved Debian 13.8 VM receipt</span><strong>Required</strong></div>
+          <div><span>Live two-repository App scope proof</span><strong>Required</strong></div>
+          <div><span>Checkout and legal review</span><strong>Required</strong></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-grid">
+    <div class="shell footer-main">
       <div>
-        <a class="brand" href="#" aria-label="Buttersauce Vault home">
-          <img class="brand-mark" src="assets/buttersauce.svg" alt="">
-          <span>Buttersauce <strong>Vault</strong></span>
+        <a class="brand footer-brand" href="#" aria-label="Buttersauce Vault home">
+          <img src="assets/buttersauce.svg" alt="">
+          <span>Buttersauce<br><strong>Vault</strong></span>
         </a>
         <p>Local credential custody for AI agents and Linux workflows.</p>
       </div>
       <div class="footer-links">
-        <div><strong>Product</strong><a href="#product">Architecture</a><a href="#security">Security model</a><a href="#plans">Plans</a></div>
-        <div><strong>Release policy</strong><a href="terms.html">Terms preview</a><a href="privacy.html">Privacy preview</a><a href="refunds.html">Refund preview</a></div>
+        <a href="#product">Product</a>
+        <a href="#security">Security</a>
+        <a href="#plans">Plans</a>
+        <a href="terms.html">Terms preview</a>
+        <a href="privacy.html">Privacy preview</a>
+        <a href="refunds.html">Refund preview</a>
       </div>
     </div>
     <div class="shell footer-bottom">
       <span>© 2026 Delusion Labs</span>
-      <span>Currently licensed under MIT OR Apache-2.0 · Commercial terms are not yet active</span>
+      <span>MIT OR Apache-2.0 · Commercial terms are not active</span>
     </div>
   </footer>
 </body>
