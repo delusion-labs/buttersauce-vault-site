@@ -46,7 +46,7 @@
         <div class="hero-header">
           <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Linux · MIT OR Apache-2.0</p>
           <h1>Give agents access.<br>Keep the credentials.</h1>
-          <p class="hero-lead">Buttersauce Vault runs a separate-UID credential broker on Linux. Wrapped agents, MCP servers, and CLIs see format-preserving placeholders while the daemon injects real tokens only into policy-approved outbound requests.</p>
+          <p class="hero-lead">Sandboxes isolate files and networks, yet leave real API keys readable by your Linux user or broad tokens open to every repository. Buttersauce Vault moves custody into a separate <code>_bsvault</code> system daemon: wrapped agents receive placeholders, real tokens are injected only onto policy-approved TLS connections, and violations kill the process tree fail-closed.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#quickstart">CLI quickstart</a>
             <a class="btn btn-secondary" href="preview/">Open interactive preview</a>
@@ -74,19 +74,50 @@
       <div class="container metrics-grid">
         <div class="metric-item">
           <span class="metric-label">Custody boundary</span>
-          <strong class="metric-value">Dedicated <code>_bsvault</code> UID</strong>
+          <strong class="metric-value">Separate <code>_bsvault</code> UID</strong>
         </div>
         <div class="metric-item">
-          <span class="metric-label">Sandbox exposure</span>
-          <strong class="metric-value">Placeholder tokens only</strong>
+          <span class="metric-label">GitHub App scope</span>
+          <strong class="metric-value">1 repo, short-lived <code>ghs_</code></strong>
         </div>
         <div class="metric-item">
-          <span class="metric-label">GitHub App mode</span>
-          <strong class="metric-value">Single-repo minted <code>ghs_</code></strong>
+          <span class="metric-label">Fail-closed teardown</span>
+          <strong class="metric-value">&lt; 1 ms tripwire kill</strong>
         </div>
         <div class="metric-item">
-          <span class="metric-label">Enforcement</span>
-          <strong class="metric-value">SHA-256 chain + tripwire kill</strong>
+          <span class="metric-label">External dependency</span>
+          <strong class="metric-value">Zero cloud, zero telemetry</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="container">
+        <div class="spec-layout">
+          <div class="spec-intro">
+            <p class="section-label">The Custody Gap</p>
+            <h2>Why sandboxes and .env files still lose keys.</h2>
+            <p>Coding agents need GitHub, LLM APIs, and package registries to ship work. Process sandboxes alone leave four structural exposure paths open.</p>
+          </div>
+
+          <div class="spec-rows">
+            <div class="spec-row">
+              <h3>Same-UID exposure</h3>
+              <p>Wrappers running under your own Linux user leave real tokens, host configs, or proxy CA keys accessible to sibling processes under the same UID. Buttersauce Vault isolates encrypted storage and signing keys under the dedicated <code>_bsvault</code> account, and enrolled Ed25519 approvers block unauthorized same-UID session starts.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Broad PATs and GraphQL blind spots</h3>
+              <p>Personal access tokens grant write scope across every repository you own, and path-only proxies cannot stop <code>POST /graphql</code> mutations from targeting another repo. Buttersauce Vault mints single-repository GitHub App tokens in daemon RAM and enforces repository boundaries across REST, HTTPS Git Basic Auth, and upstream GitHub GraphQL.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Reflected and split-chunk leaks</h3>
+              <p>A compromised endpoint or tool can echo your credential back across chunked HTTP framing, SSE streams, URL encoding, or shifted Base64. Buttersauce Vault decodes transfer framing and scrubs raw, URL-encoded, standard Base64, and shifted-alignment interior matches before bytes cross into the sandbox.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Cloud custody and silent drops</h3>
+              <p>Hosted vaults place third-party servers in your critical path and often drop telemetry or fail open under load. Buttersauce Vault runs entirely on your Linux host, terminates the wrapped process tree in under 1 ms on tripwire or daemon death, validates SIEM webhook HTTP responses, and keeps encrypted vault export free on every tier.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -412,7 +443,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Direct support via <code>support@buttersauce.dev</code></span></li>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>14-day refund window through Polar</span></li>
             </ul>
-            <a class="btn btn-accent btn-full" href="mailto:support@buttersauce.dev?subject=Buttersauce%20Vault%20Pro%20License">Purchase Pro</a>
+            <a class="btn btn-accent btn-full" href="https://buy.polar.sh/polar_cl_gPDZcd3kdXqcsV8oiMegEZrBDdwLzTRMAntyN0srB8Q" target="_blank" rel="noreferrer">Purchase Pro</a>
           </article>
 
           <article class="tier">
@@ -428,7 +459,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hands-on <code>.bsvpolicy</code> pack and SIEM checkpoint onboarding</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>14-day refund window through Polar</span></li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="mailto:support@buttersauce.dev?subject=Buttersauce%20Vault%20Team%20License">Purchase Team</a>
+            <a class="btn btn-secondary btn-full" href="https://buy.polar.sh/polar_cl_x42DH0riTThrxsFGZUmTD5VeFj4vMfppCfWOs0HoKFt" target="_blank" rel="noreferrer">Purchase Team</a>
           </article>
 
           <article class="tier">
@@ -444,7 +475,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Documented <code>bsv drill</code> acceptance run and handoff</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom multi-seat licensing available on request</span></li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="mailto:enterprise@buttersauce.dev?subject=Buttersauce%20Vault%20Enterprise%20Deployment">Contact Enterprise</a>
+            <a class="btn btn-secondary btn-full" href="https://buy.polar.sh/polar_cl_Pvyk5Spgz1DdzUTOftKoQDng6GJQ2VXQt6S0r0vu06r" target="_blank" rel="noreferrer">Book Enterprise Setup</a>
           </article>
         </div>
 
