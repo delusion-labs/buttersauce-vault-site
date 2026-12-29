@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Buttersauce IDE is an open-source, local-first Linux desktop coding agent built in Rust and Tauri by Delusion Labs with Bubblewrap containment, live Burn Test, Vision Firewall, and native Buttersauce Vault integration.">
+  <meta name="description" content="Buttersauce is an open-source, local-first Linux AI workstation and personal desktop operator in Rust and Tauri by Delusion Labs. Live screen sight behind a Vision Firewall, Bubblewrap containment, local voice biometrics, SQLite semantic memory, and 1-click Burn Test.">
   <meta name="theme-color" content="#090a0c">
-  <meta property="og:title" content="Buttersauce IDE | Local-First Linux Coding Workbench">
-  <meta property="og:description" content="Open-source Rust + Tauri Linux coding agent with Bubblewrap containment, 57.3 MB idle RSS, 100/100 module eval, and live Buttersauce Vault broker integration.">
+  <meta property="og:title" content="Buttersauce | Sovereign Local-First Linux AI Workstation">
+  <meta property="og:description" content="Not another cloud Electron chat box. A 57.3 MB Rust + Tauri Linux operator with X11/Wayland Vision Firewall, Bubblewrap containment, local voice anti-spoofing, SQLite memory graph, and 1-click Burn Test.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://buttersauce.dev/ide/">
   <meta property="og:image" content="https://buttersauce.dev/assets/buttersauce/workbench.png">
-  <title>Buttersauce IDE | Open-Source Linux Coding Agent by Delusion Labs</title>
+  <title>Buttersauce | Sovereign Linux AI Workstation by Delusion Labs</title>
   <link rel="canonical" href="https://buttersauce.dev/ide/">
   <link rel="icon" href="../assets/buttersauce.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
@@ -21,9 +21,9 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="../" aria-label="Buttersauce home">
+      <a class="brand" href="../" aria-label="Buttersauce by Delusion Labs">
         <img src="../assets/buttersauce.svg" alt="" width="28" height="28">
-        <span>Buttersauce <span class="brand-sub">IDE</span></span>
+        <span>Buttersauce <span class="brand-sub">Workstation</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span>
@@ -31,9 +31,9 @@
       </button>
       <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
         <a href="../">Buttersauce Vault</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#screens">Workbench</a>
-        <a href="#vault-bridge">Vault Integration</a>
+        <a href="#why-workstation">What makes it different</a>
+        <a href="#screens">Inside the app</a>
+        <a href="#vault-bridge">Vault custody</a>
         <a href="#install">Install</a>
         <a class="nav-action" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">GitHub Source</a>
       </nav>
@@ -44,52 +44,87 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Open Source · MIT OR Apache-2.0</p>
-          <h1>Your GPU. Your keys.<br>Your sandbox.</h1>
-          <p class="hero-lead">Buttersauce IDE is an open-source, local-first Linux coding workbench written in Rust and Tauri. Every subprocess runs inside Bubblewrap, cloud egress fails closed under <code>LOCAL_ONLY=1</code>, and live credentials stay isolated inside Buttersauce Vault.</p>
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Open Source · Rust + Tauri · MIT OR Apache-2.0</p>
+          <h1>Your GPU. Your eyes.<br>Your sandbox.</h1>
+          <p class="hero-lead">Most viral desktop agents are gigabyte Electron chat boxes that run raw shell commands, ship your screenshots to someone else's cloud, and vanish the week they get acquired. Buttersauce is a 57.3 MB local-first Linux AI workstation in Rust: live screen sight behind an outbound Vision Firewall, local voice biometrics, SQLite semantic memory, 5-mode Autonomy, and Bubblewrap containment you can attack yourself with a 1-click Burn Test.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/delusion-labs/buttersauce/releases/latest" target="_blank" rel="noreferrer">Download Linux .deb</a>
-            <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Inspect source on GitHub</a>
-            <a class="btn btn-secondary" href="../">Explore Buttersauce Vault</a>
+            <a class="btn btn-primary" href="https://github.com/delusion-labs/buttersauce/releases/latest" target="_blank" rel="noreferrer">Download 20.2 MB Linux .deb</a>
+            <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Read the Rust source</a>
+            <a class="btn btn-secondary" href="../">Pair with Buttersauce Vault</a>
           </div>
           <div class="hero-meta">
-            <span>57.3 MB idle RSS (<code>buttersauce-hive</code>)</span>
-            <span>20.2 MB slim .deb</span>
+            <span>Built on a single 12 GB RTX 3060</span>
+            <span>Fail-closed <code>LOCAL_ONLY=1</code></span>
             <span>100/100 automated module eval</span>
           </div>
         </div>
 
         <figure id="demo" class="media-stage">
           <div class="media-bar">
-            <span>buttersauce-live-demo.mp4 · 1440×900 HD · 61s walkthrough</span>
-            <span class="media-status"><i aria-hidden="true"></i>Real Linux capture</span>
+            <span>buttersauce-live-demo.mp4 · 1440×900 HD · 61s live Linux run</span>
+            <span class="media-status"><i aria-hidden="true"></i>Recorded on real Linux</span>
           </div>
           <video controls playsinline preload="metadata" poster="../assets/buttersauce/workbench.png" width="1440" height="900">
             <source src="../assets/buttersauce/buttersauce-live-demo.mp4" type="video/mp4">
             Your browser does not support embedded MP4 playback. <a href="../assets/buttersauce/buttersauce-live-demo.mp4">Download the HD walkthrough</a>.
           </video>
-          <figcaption class="media-caption">Recorded live on Linux: one-click 4-vector Burn Test, bounded tool execution, atomic worktree Code Diff Apply/Reject, and local-only model routing.</figcaption>
+          <figcaption class="media-caption">Watch the actual Linux binary run through all five pillars: 4-vector containment Burn Test (6 ms), live local Ollama reasoning on <code>@src/main.rs</code>, X11/Wayland Vision Firewall, atomic Git worktree diff, and local model/key routing.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="metrics-band" aria-label="Measured IDE benchmarks">
+    <section class="metrics-band" aria-label="Measured Linux benchmarks">
       <div class="container metrics-grid">
         <div class="metric-item">
-          <span class="metric-label">Idle footprint</span>
+          <span class="metric-label">Idle daemon RAM</span>
           <strong class="metric-value">57.3 MB hive RSS</strong>
         </div>
         <div class="metric-item">
-          <span class="metric-label">Package size</span>
-          <strong class="metric-value">20.2 MB slim .deb</strong>
+          <span class="metric-label">Slim package</span>
+          <strong class="metric-value">20.2 MB Linux .deb</strong>
         </div>
         <div class="metric-item">
-          <span class="metric-label">Module evaluation</span>
+          <span class="metric-label">Lock-free state</span>
+          <strong class="metric-value">383.6M reads, 0 torn</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Module harness</span>
           <strong class="metric-value">100 / 100 PASS</strong>
         </div>
-        <div class="metric-item">
-          <span class="metric-label">License</span>
-          <strong class="metric-value">MIT OR Apache-2.0</strong>
+      </div>
+    </section>
+
+    <section id="why-workstation" class="section">
+      <div class="container">
+        <div class="spec-layout">
+          <div class="spec-intro">
+            <p class="section-label">Not Another Coding Wrapper</p>
+            <h2>Built to be a sovereign Linux operator, not a cloud chatbot with a terminal bolted on.</h2>
+            <p>You already have editors. What Linux lacked was a fast, local-first AI workstation that can see your desktop, hear your voice, remember your files, run tools safely, and prove it never phoned home.</p>
+          </div>
+
+          <div class="spec-rows">
+            <div class="spec-row">
+              <h3>Live Screen Sight behind a Vision Firewall</h3>
+              <p>Continuous authenticated X11 and native Wayland (<code>grim</code> / <code>xdg-desktop-portal</code>) screen capture with non-self anti-mirror targeting and automatic pause on sensitive windows. Every outbound vision frame passes through a single Rust gatekeeper (<code>frame_firewall.rs</code>), and <code>BUTTERSAUCE_LOCAL_ONLY=1</code> returns HTTP <code>403</code> on cloud discovery, remote MCP probes, external tiles, and web search.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Containment you can attack in one click</h3>
+              <p>CI fails if <code>Command::new</code> appears anywhere outside <code>crates/buttersauce-sandbox</code>. Every tool runs inside Bubblewrap with <code>--unshare-net</code> by default and canonicalized <code>../</code> workspace guards. Click <strong>Run Burn Test</strong> inside the app and watch four live exploit probes (<code>~/.ssh</code> read, poisoned <code>SKILL.md</code>, <code>/etc</code> traversal, and voice replay) get blocked in milliseconds.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Local Voice Biometrics &amp; Anti-Spoofing</h3>
+              <p>An optional modular CUDA voice add-on runs Whisper/Parakeet ASR, Piper TTS, <code>ECAPA-TDNN</code> speaker verification, and <code>aasist.onnx</code> audio anti-spoofing locally, gating destructive spoken actions behind a single-use 2-word spoken challenge.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Machine Memory, 5-Mode Autonomy &amp; Real Modules</h3>
+              <p>Your workstation memory lives in local SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code>, not a cloud vector service. Dial autonomy cleanly across <code>Standby</code>, <code>Observer</code>, <code>Ask-First</code> (TTL proposal cards), <code>Interactive</code>, and <code>Proactive</code>. Pair your phone over LAN QR, run grounded research, inspect atomic Git worktree diffs, or unlock full workstation modules (<code>Geo Map</code>, <code>Sky Hub</code>, <code>Life Ops</code>, <code>Lab Bench</code>) with <code>BUTTERSAUCE_PROFILE=full</code>.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Obsessive Rust systems craft</h3>
+              <p>Zero <code>#[allow(dead_code)]</code>, zero-<code>unsafe</code> Loom-verified SeqLock worldstate tested to 383.6 million reads with zero torn reads, <code>0</code> cargo audit vulnerabilities, dual-era MCP (<code>2026-07-28</code> + legacy), and BYOM routing across Ollama, LM Studio, vLLM, Anthropic, OpenAI, Gemini, and OpenRouter.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -98,68 +133,68 @@
       <div class="container">
         <div class="section-head-row">
           <div class="section-header">
-            <p class="section-label">Workbench Architecture</p>
-            <h2>Built for real local engineering loops.</h2>
-            <p>Bounded 18-step tool execution, atomic Git worktree diffs, live screen sight with a strict outbound Vision Firewall, and SQLite FTS5 + <code>sqlite-vec</code> semantic memory.</p>
+            <p class="section-label">Inside The Workstation</p>
+            <h2>Real Linux screenshots. Zero mockups.</h2>
+            <p>Click through the five core views: containment Burn Test, per-role local model routing, Vision Firewall, SQLite semantic memory graph, and atomic Git worktree diff.</p>
           </div>
-          <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">View repository</a>
+          <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">View on GitHub</a>
         </div>
 
-        <div class="tab-bar" role="tablist" aria-label="Buttersauce IDE views">
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Workbench &amp; Burn Test</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">Models &amp; Key Vault</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-diff" aria-selected="false" aria-controls="ide-panel-diff">Atomic Code Diff</button>
+        <div class="tab-bar" role="tablist" aria-label="Buttersauce workstation views">
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Burn Test &amp; Workbench</button>
           <button class="tab-btn" type="button" role="tab" id="ide-tab-vision" aria-selected="false" aria-controls="ide-panel-vision">Vision Firewall</button>
           <button class="tab-btn" type="button" role="tab" id="ide-tab-memory" aria-selected="false" aria-controls="ide-panel-memory">Memory Graph</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">BYOM &amp; Key Routing</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-diff" aria-selected="false" aria-controls="ide-panel-diff">Worktree Code Diff</button>
         </div>
 
         <div class="viewer-frame">
           <div class="viewer-panel" role="tabpanel" id="ide-panel-workbench" aria-labelledby="ide-tab-workbench">
             <figure>
-              <img src="../assets/buttersauce/workbench.png" alt="Buttersauce IDE workbench showing the live 4-vector containment Burn Test blocking SSH exfiltration, poisoned SKILL.md, /etc traversal, and voice replay" width="1440" height="937">
+              <img src="../assets/buttersauce/workbench.png" alt="Buttersauce workstation showing the live 4-vector containment Burn Test blocking SSH exfiltration, poisoned SKILL.md, /etc traversal, and voice replay" width="1440" height="937">
               <figcaption>
-                <strong>1-Click 4-Vector Burn Test</strong>
-                <span>Verifies Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, canonicalized <code>/etc</code> traversal guard (HTTP 400), and single-use replay rejection in 12 ms.</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-vault" aria-labelledby="ide-tab-vault" hidden>
-            <figure>
-              <img src="../assets/buttersauce/key-vault.png" alt="Buttersauce IDE Settings panel showing local Ollama providers, Linux Secret Service key vault, and per-role model routing" width="1440" height="937">
-              <figcaption>
-                <strong>BYOM, Local Ollama &amp; Vault Integration</strong>
-                <span>Route Worker, Planner, Voice, Vision, and Embeddings per role across Ollama, LM Studio, vLLM, or cloud providers while delegating sensitive credential custody to Buttersauce Vault.</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-diff" aria-labelledby="ide-tab-diff" hidden>
-            <figure>
-              <img src="../assets/buttersauce/codediff-light.png" alt="Buttersauce IDE Code Diff workbench in Light theme showing atomic worktree Apply and Reject review" width="1440" height="937">
-              <figcaption>
-                <strong>Atomic Worktree Code Diff</strong>
-                <span>Review proposed agent edits before anything touches your branch, with atomic Apply/Reject and HTTP 409 conflict rollback. Available in Graphite, Light, and High Contrast themes.</span>
+                <strong>Live 4-Vector Burn Test</strong>
+                <span>Every user can test Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, <code>/etc</code> traversal blocking (HTTP 400), and voice replay rejection right from the home screen in 12 ms.</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="ide-panel-vision" aria-labelledby="ide-tab-vision" hidden>
             <figure>
-              <img src="../assets/buttersauce/vision-firewall.png" alt="Buttersauce IDE Vision Firewall showing LOCAL_ONLY mode and sensitive window auto-pause controls" width="1440" height="937">
+              <img src="../assets/buttersauce/vision-firewall.png" alt="Buttersauce Vision Firewall showing LOCAL_ONLY mode and sensitive window auto-pause controls" width="1440" height="937">
               <figcaption>
                 <strong>Screen Sight &amp; Vision Firewall</strong>
-                <span>X11 and Wayland capture with non-self anti-mirror targeting, sensitive-window auto-pause, and <code>frame_firewall.rs</code> enforced as the sole outbound vision HTTP client.</span>
+                <span>Live X11 and native Wayland sight with automatic sensitive-window pause, anti-mirror window targeting, and strict <code>LOCAL_ONLY=1</code> cloud egress blocking.</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="ide-panel-memory" aria-labelledby="ide-tab-memory" hidden>
             <figure>
-              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce IDE semantic memory graph backed by SQLite FTS5 and sqlite-vec v0.1.9" width="1440" height="937">
+              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce semantic memory graph backed by SQLite FTS5 and sqlite-vec v0.1.9" width="1440" height="937">
               <figcaption>
-                <strong>Local Semantic Memory Graph</strong>
-                <span>SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> codebase twin and workstation memory that stays strictly on disk with graceful FTS5 fallback.</span>
+                <strong>Local SQLite Semantic Memory</strong>
+                <span>SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> graph that keeps your codebase twin and workstation context on local disk, degrading cleanly to FTS5 on ARM64.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-vault" aria-labelledby="ide-tab-vault" hidden>
+            <figure>
+              <img src="../assets/buttersauce/key-vault.png" alt="Buttersauce Settings panel showing local Ollama providers, Linux Secret Service key vault, and per-role model routing" width="1440" height="937">
+              <figcaption>
+                <strong>Per-Role BYOM Routing &amp; Key Vault</strong>
+                <span>Assign different local or cloud models to Worker, Planner, Voice, Vision, and Embeddings, and connect directly to Buttersauce Vault for zero-passphrase phantom-token isolation.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-diff" aria-labelledby="ide-tab-diff" hidden>
+            <figure>
+              <img src="../assets/buttersauce/codediff-light.png" alt="Buttersauce Code Diff workbench in Light theme showing atomic worktree Apply and Reject review" width="1440" height="937">
+              <figcaption>
+                <strong>Sandboxed Worktree Code Diff</strong>
+                <span>When you do ask the agent to edit code, changes stage in an isolated Git worktree for atomic Apply/Reject review with HTTP 409 conflict rollback.</span>
               </figcaption>
             </figure>
           </div>
@@ -171,23 +206,23 @@
       <div class="container">
         <div class="spec-layout">
           <div class="spec-intro">
-            <p class="section-label">IDE + Vault Architecture</p>
-            <h2>How Buttersauce IDE pairs with Buttersauce Vault.</h2>
-            <p>The IDE never prompts for, stores, or pipes your vault passphrase. Both products reinforce the same fail-closed Linux security model.</p>
+            <p class="section-label">Why Both Products Exist</p>
+            <h2>Buttersauce runs the workstation. Vault guards the keys.</h2>
+            <p>Even our own workstation is not trusted with your vault passphrase. When you pair Buttersauce with Buttersauce Vault, the sandbox enforces strict one-way privilege separation between them.</p>
           </div>
 
           <div class="spec-rows">
             <div class="spec-row">
-              <h3>Zero passphrase handling</h3>
+              <h3>Zero passphrase visibility</h3>
               <p><code>buttersauce-sandbox</code> unconditionally scrubs <code>BSV_PASSPHRASE</code>, <code>BSV_SSH_PASSPHRASE</code>, <code>BSV_EXPORT_PASSPHRASE</code>, and <code>BSV_IMPORT_VALUE</code>, closes stdin, and detaches any controlling terminal via <code>setsid()</code>.</p>
             </div>
             <div class="spec-row">
-              <h3>Least-privilege subcommands</h3>
-              <p>The IDE is restricted to <code>bsv status</code>, <code>bsv drill</code>, and <code>bsv run</code>. Vault administration (<code>init</code>, <code>unlock</code>, <code>import</code>, <code>approver</code>, <code>policy</code>, <code>vault export</code>) remains strictly outside the IDE.</p>
+              <h3>Read-only status &amp; run only</h3>
+              <p>The workstation can invoke only <code>bsv status</code>, <code>bsv drill</code>, and <code>bsv run</code>. Unlocking, importing keys, changing policies, and exporting backups stay strictly inside your own terminal.</p>
             </div>
             <div class="spec-row">
-              <h3>Packaged path enforcement</h3>
-              <p>In packaged mode, the IDE resolves only <code>/usr/bin/bsv</code> (never <code>PATH</code> or user-writable bin directories) and surfaces every denial or Bubblewrap floor warning verbatim with zero plaintext fallback.</p>
+              <h3>Zero silent plaintext fallback</h3>
+              <p>In packaged mode, Buttersauce resolves only <code>/usr/bin/bsv</code> (never user-writable <code>PATH</code> folders). If the vault is locked or host <code>bwrap</code> is below <code>0.12.0</code>, Settings and <code>doctor</code> report the exact error instead of falling back to plaintext keys.</p>
             </div>
           </div>
         </div>
@@ -197,58 +232,58 @@
     <section id="install" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-label">Quickstart</p>
-          <h2>Run Buttersauce IDE in 5 minutes on Linux.</h2>
-          <p>Install the slim 20.2 MB Debian package, pull a local Ollama model, verify containment with <code>doctor</code> and <code>burn-test</code>, and launch the workbench.</p>
+          <p class="section-label">Grab A Wrench</p>
+          <h2>Install in 5 minutes, run Burn Test, try to break it.</h2>
+          <p>Runs locally on 6 to 12 GB consumer GPUs (or CPU with smaller quants). We publish our full eval history, open an 8 GB Club hardware benchmark thread, and keep a public Hall of Fame open for the first confirmed sandbox bypass on <code>bwrap &gt;= 0.12.0</code>.</p>
         </div>
 
         <div class="split-frame">
           <div class="split-pane">
             <div class="pane-bar">
-              <span>Slim .deb installation (Ubuntu 24.04 / Debian 13+)</span>
+              <span>Slim 20.2 MB .deb (Ubuntu 24.04 / Debian 13+)</span>
               <button class="copy-btn" type="button" data-copy-target="ide-install-code">Copy</button>
             </div>
-            <pre class="code-body" id="ide-install-code"><code># 1. Verify checksum and install the slim .deb from GitHub Releases
+            <pre class="code-body" id="ide-install-code"><code># 1. Verify checksum and install from GitHub Releases
 sha256sum -c SHA256SUMS.txt
 sudo apt update &amp;&amp; sudo apt install -y ./buttersauce_0.1.0_amd64.deb
 
-# 2. Pull local models for offline coding and embeddings
+# 2. Pull local models for offline reasoning and semantic memory
 ollama pull llama3.2:latest
 ollama pull nomic-embed-text
 
-# 3. Verify host containment and run the 4-vector Burn Test
+# 3. Verify containment and run the 4-vector Burn Test
 BUTTERSAUCE_LOCAL_ONLY=1 /opt/buttersauce/bin/buttersauce-ctl doctor
 BUTTERSAUCE_LOCAL_ONLY=1 /opt/buttersauce/bin/buttersauce-ctl burn-test
 
-# 4. Launch the desktop workbench
+# 4. Launch the Linux desktop workstation
 buttersauce</code></pre>
           </div>
 
           <div class="split-pane">
             <div class="pane-bar">
               <span>Open Community Challenges</span>
-              <span>GitHub Discussions &amp; Issues</span>
+              <span>GitHub Issues &amp; Discussions</span>
             </div>
             <ul class="proof-rows">
               <li>
                 <span class="status-tag status-allow">ISSUE #3</span>
                 <div>
                   <strong class="proof-title">The 8 GB Club</strong>
-                  <span class="proof-detail">Submit a benchmarked <code>models.toml</code> + <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> recipe with measured <code>tok/s</code> on 6 to 12 GB GPUs.</span>
+                  <span class="proof-detail">Published numbers come from a 12 GB RTX 3060; a real 8 GB laptop recipe is still open. Post your <code>models.toml</code> + <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> preset and measured <code>tok/s</code>.</span>
                 </div>
               </li>
               <li>
                 <span class="status-tag status-deny">ISSUE #7</span>
                 <div>
                   <strong class="proof-title">Break the Sauce (<code>BS-001</code> Open)</strong>
-                  <span class="proof-detail">Try escaping <code>bwrap &gt;= 0.12.0</code>, bypassing <code>LOCAL_ONLY=1</code>, or tricking Ask-First. First confirmed bypass earns Hall of Fame credit and a permanent regression test.</span>
+                  <span class="proof-detail">Try to escape <code>bwrap &gt;= 0.12.0</code>, bypass <code>LOCAL_ONLY=1</code>, or spoof voice verification. First confirmed bypass earns permanent Hall of Fame credit and a regression test.</span>
                 </div>
               </li>
               <li>
                 <span class="status-tag status-allow">VAULT</span>
                 <div>
-                  <strong class="proof-title">Add Separate-UID Credential Custody</strong>
-                  <span class="proof-detail">Pair Buttersauce IDE with <a href="../" style="text-decoration:underline;text-underline-offset:3px">Buttersauce Vault</a> so agents never hold real GitHub or LLM API keys.</span>
+                  <strong class="proof-title">Need Credential Custody For Any Agent?</strong>
+                  <span class="proof-detail">Use <a href="../" style="text-decoration:underline;text-underline-offset:3px">Buttersauce Vault</a> standalone with Claude Code, Codex, Aider, MCP servers, or your own CLI workflows.</span>
                 </div>
               </li>
             </ul>
@@ -262,11 +297,11 @@ buttersauce</code></pre>
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand" href="../" aria-label="Buttersauce home">
+          <a class="brand" href="../" aria-label="Buttersauce by Delusion Labs">
             <img src="../assets/buttersauce.svg" alt="" width="28" height="28">
             <span>Buttersauce <span class="brand-sub">by Delusion Labs</span></span>
           </a>
-          <p class="footer-desc">Local-first Linux AI engineering tools and credential security infrastructure by Delusion Labs.</p>
+          <p class="footer-desc">Sovereign local-first Linux AI workstation and credential security infrastructure built by Delusion Labs.</p>
         </div>
 
         <div class="footer-cols">
@@ -274,13 +309,13 @@ buttersauce</code></pre>
             <h3>Products</h3>
             <a href="../">Buttersauce Vault</a>
             <a href="../preview/">Vault UI Preview</a>
-            <a href="index.html">Buttersauce IDE</a>
+            <a href="index.html">Buttersauce Workstation</a>
             <a href="../#pricing">Pricing &amp; Enterprise</a>
           </div>
           <div>
             <h3>Open Source</h3>
-            <a href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Buttersauce IDE Repo</a>
-            <a href="https://github.com/delusion-labs/buttersauce/releases/latest" target="_blank" rel="noreferrer">IDE Releases</a>
+            <a href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Buttersauce Repository</a>
+            <a href="https://github.com/delusion-labs/buttersauce/releases/latest" target="_blank" rel="noreferrer">Linux Releases</a>
             <a href="https://github.com/delusion-labs/buttersauce/discussions/17" target="_blank" rel="noreferrer">8 GB Club Discussion</a>
             <a href="https://github.com/delusion-labs" target="_blank" rel="noreferrer">Delusion Labs GitHub</a>
           </div>
@@ -301,4 +336,3 @@ buttersauce</code></pre>
   </footer>
 </body>
 </html>
-
