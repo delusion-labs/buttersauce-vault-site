@@ -30,6 +30,8 @@
       <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
         <a href="#desktop">Product</a>
         <a href="#boundary">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
         <a href="#boundaries">Boundaries</a>
         <span class="nav-status"><span></span> Linux</span>
@@ -44,8 +46,8 @@
         <h1>Your agent needs access.<br><span>Not your token.</span></h1>
         <p class="hero-intro">Give the agent a stand-in. Keep the real credential with a local broker that can inspect the request before GitHub, LLM, or package services receive it.</p>
         <div class="hero-actions">
-          <a class="button primary" href="preview/">Open interactive preview <span aria-hidden="true">↗</span></a>
-          <a class="button text-button" href="#desktop">See the desktop app <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="https://github.com/delusion-labs/buttersauce-vault-site/releases/download/v1.0.0-core/buttersauce-vault_1.0.0_amd64.deb">Download Core 1.0.0 <span aria-hidden="true">↓</span></a>
+          <a class="button text-button" href="preview/">Open interactive preview <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero-note">Separate-UID custody · Bubblewrap network isolation · No hosted vault or phone-home backend</p>
       </div>
@@ -66,6 +68,36 @@
         <div><span>Agent exposure</span><strong>Placeholder credentials</strong></div>
         <div><span>GitHub App</span><strong>Token requested for one repo</strong></div>
         <div><span>Audit</span><strong>Tamper-evident hash chain</strong></div>
+      </div>
+    </section>
+
+    <section id="install" class="install-section section">
+      <div class="shell install-layout">
+        <div class="section-intro">
+          <p class="meta">Install on Linux</p>
+          <h2>Core 1.0.0.<br>Ready as a Debian package.</h2>
+          <p>Download the verified Core package and checksum. Requires Debian 13+ or another Linux host with Bubblewrap 0.12.0 or newer and systemd.</p>
+          <div class="download-actions">
+            <a class="button primary" href="https://github.com/delusion-labs/buttersauce-vault-site/releases/download/v1.0.0-core/buttersauce-vault_1.0.0_amd64.deb">Download .deb <span>3.9 MB</span></a>
+            <a class="button text-button" href="https://github.com/delusion-labs/buttersauce-vault-site/releases/download/v1.0.0-core/SHA256SUMS">Download SHA256SUMS <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div class="install-terminal">
+          <div class="install-terminal-bar"><span></span><span></span><span></span><b>install</b></div>
+          <code><span class="comment"># Verify, install, join the daemon group</span>
+<span class="prompt">$</span> sha256sum -c SHA256SUMS
+<span class="prompt">$</span> sudo apt install ./buttersauce-vault_1.0.0_amd64.deb
+<span class="prompt">$</span> sudo usermod -aG bsv-users "$USER"
+
+<span class="comment"># Log out and back in once, then initialize</span>
+<span class="prompt">$</span> bsv init
+<span class="prompt">$</span> bsv drill</code>
+          <div class="install-foot">
+            <span>Architecture: amd64</span>
+            <span>Core: no paid license required</span>
+            <a href="https://github.com/delusion-labs/buttersauce-vault-site/releases/tag/v1.0.0-core">Release details ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -174,6 +206,55 @@
       </div>
     </section>
 
+    <section id="pricing" class="pricing-section section">
+      <div class="shell">
+        <div class="section-intro pricing-intro">
+          <p class="meta">Pricing</p>
+          <h2>Start free. Add commercial rights when the workflow needs them.</h2>
+          <p>Core is available as a public Linux package. Paid plans use manual offline license fulfillment.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <p class="plan-name">Core</p>
+            <div class="plan-price"><strong>$0</strong><span>no expiry</span></div>
+            <p class="plan-copy">The complete local broker for one Linux developer.</p>
+            <ul>
+              <li>Encrypted local vault and backups</li>
+              <li>Bubblewrap broker and phantom credentials</li>
+              <li>Local audit, drill, and tripwire</li>
+              <li>Desktop companion preview</li>
+            </ul>
+            <a class="button primary" href="https://github.com/delusion-labs/buttersauce-vault-site/releases/download/v1.0.0-core/buttersauce-vault_1.0.0_amd64.deb">Download Core <span aria-hidden="true">↓</span></a>
+          </article>
+          <article class="pricing-card">
+            <p class="plan-name">Pro</p>
+            <div class="plan-price"><strong>$99</strong><span>/ year</span></div>
+            <p class="plan-copy">Commercial rights for signed audit and forensic export.</p>
+            <ul>
+              <li>Everything in Core</li>
+              <li>Signed compliance export</li>
+              <li>One-developer commercial entitlement</li>
+              <li>Offline license file</li>
+            </ul>
+            <a class="button secondary-button" href="https://github.com/delusion-labs/buttersauce-vault-site/issues/new?title=Pro%20license%20request&amp;body=Plan%3A%20Pro%0AContact%20method%3A%20%0AIntended%20Linux%20environment%3A%20%0A%0ANote%3A%20Do%20not%20include%20payment%2C%20key%2C%20or%20vault%20data." target="_blank" rel="noreferrer">Request Pro <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="pricing-card">
+            <p class="plan-name">Team</p>
+            <div class="plan-price"><strong>$499</strong><span>/ year</span></div>
+            <p class="plan-copy">Team entitlement, organization policy, and commercial delivery.</p>
+            <ul>
+              <li>Everything in Core</li>
+              <li>Signed organization policy packs</li>
+              <li>Team compliance export entitlement</li>
+              <li>Up to 10 seats by commercial terms</li>
+            </ul>
+            <a class="button secondary-button" href="https://github.com/delusion-labs/buttersauce-vault-site/issues/new?title=Team%20license%20request&amp;body=Plan%3A%20Team%0AContact%20method%3A%20%0ASeats%3A%20%0ALinux%20environment%3A%20%0A%0ANote%3A%20Do%20not%20include%20payment%2C%20key%2C%20or%20vault%20data." target="_blank" rel="noreferrer">Request Team <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p class="pricing-note">Paid requests open as public GitHub issues for first contact. Never include payment, identity, private-key, or vault data.</p>
+      </div>
+    </section>
+
     <section id="security" class="section paper-section">
       <div class="shell security-layout">
         <div class="section-intro sticky-intro">
@@ -245,7 +326,7 @@
         </div>
         <div class="release-list">
           <p>Run the real tools you already use behind a local broker that limits what the process can read and where authority can go.</p>
-          <a href="preview/">Open the interactive preview <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/delusion-labs/buttersauce-vault-site/releases/download/v1.0.0-core/buttersauce-vault_1.0.0_amd64.deb">Download Core 1.0.0 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -263,6 +344,8 @@
       <div class="footer-links">
         <a href="#desktop">Product</a>
         <a href="preview/">Preview</a>
+        <a href="#install">Install</a>
+        <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
         <a href="#boundaries">Boundaries</a>
       </div>
