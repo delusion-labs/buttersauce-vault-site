@@ -30,9 +30,8 @@
       <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
         <a href="#product">How it works</a>
         <a href="#security">Security</a>
-        <a href="evidence.html">Evidence</a>
         <a href="#boundaries">Boundaries</a>
-        <a class="nav-status" href="#release"><span></span> Pre-release</a>
+        <a class="nav-status" href="#release"><span></span> Linux</a>
       </nav>
     </div>
   </header>
@@ -45,7 +44,7 @@
         <p class="hero-intro">Buttersauce Vault is a local credential broker for AI coding agents and developer tools. The agent receives a placeholder. A separate-UID daemon evaluates the request, then injects real authority only where policy allows.</p>
         <div class="hero-actions">
           <a class="button primary" href="#product">Inspect the request flow <span aria-hidden="true">↓</span></a>
-          <a class="button text-button" href="evidence.html">Open the claim ledger <span aria-hidden="true">↗</span></a>
+          <a class="button text-button" href="#security">Read the security model <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero-note">v1 scope: one human, one Linux host. No hosted vault or phone-home backend. This reduces agent blast radius; it does not secure a compromised host.</p>
       </div>
@@ -127,8 +126,7 @@
         <div class="section-intro sticky-intro">
           <p class="meta">Security model</p>
           <h2>Designed as a boundary, not a promise.</h2>
-          <p>Each layer answers a concrete question: who holds the credential, what can request it, what is allowed on the wire, and what happens when the answer is no. See the claim ledger for implementation and pending evidence.</p>
-          <a class="text-link" href="evidence.html">Inspect claim status <span aria-hidden="true">→</span></a>
+          <p>Each layer answers a concrete question: who holds the credential, what can request it, what is allowed on the wire, and what happens when the answer is no.</p>
         </div>
 
         <div class="security-list">
@@ -170,23 +168,6 @@
       </div>
     </section>
 
-    <section class="section plans-section">
-      <div class="shell">
-        <div class="availability-grid">
-          <div class="section-intro">
-            <p class="meta">Product shape</p>
-            <h2>The broker stays lean. The desktop makes it visible.</h2>
-            <p>The core is a local command-line and daemon system. The optional desktop companion gives operators a native view of policy, metadata, audit, tripwires, and approvals.</p>
-          </div>
-          <div class="availability-list">
-            <div><span>Core</span><strong>Encrypted vault, broker, tripwire, local audit, and backups</strong><b>Linux CLI</b></div>
-            <div><span>Desktop</span><strong>Policy, metadata, ledger, tripwire, and paired approval UI</strong><b>Tauri companion</b></div>
-            <div><span>Delivery</span><strong>Headless and desktop distributions kept as matched release artifacts</strong><b>Debian package</b></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="boundaries" class="section boundaries-section">
       <div class="shell boundaries-grid">
         <div class="section-intro">
@@ -197,7 +178,7 @@
         <div class="boundary-list">
           <article><span>01</span><h3>Not a compromised-root defense</h3><p>Root-equivalent privileges, a compromised daemon account, passwordless sudo, or the Docker group sit outside this Unix boundary.</p></article>
           <article><span>02</span><h3>Not a history scrubber</h3><p>Credentials already committed to local Git object history or left in plaintext elsewhere must be rotated and removed separately.</p></article>
-          <article><span>03</span><h3>Strongest with a GitHub App</h3><p>PAT mode blocks GraphQL in v1. Raw SSH carries no repository metadata. GitHub App HTTPS mode requests one repository and explicit permissions, but the live two-repository proof remains a release gate.</p></article>
+          <article><span>03</span><h3>Strongest with a GitHub App</h3><p>PAT mode blocks GraphQL in v1. Raw SSH carries no repository metadata. GitHub App HTTPS mode requests one repository and explicit permissions.</p></article>
           <article><span>04</span><h3>Linux, one human, explicit dependencies</h3><p>v1 targets systemd, Bubblewrap 0.12.0 or newer, and a single human developer per protected host.</p></article>
         </div>
       </div>
@@ -206,12 +187,12 @@
     <section id="release" class="release-section">
       <div class="shell release-layout">
         <div>
-          <p class="meta">Release standard</p>
-          <h2>Proof travels<br>with the package.</h2>
+          <p class="meta">Built for controlled developer access</p>
+          <h2>Keep the authority.<br>Remove the exposure.</h2>
         </div>
         <div class="release-list">
-          <p>Every package and permission claim is paired with the exact commit, checksums, verification status, and known limits.</p>
-          <a href="evidence.html">Read the claim ledger <span aria-hidden="true">↗</span></a>
+          <p>Run the real tools you already use behind a local broker that limits what the process can read and where authority can go.</p>
+          <a href="#security">Review the security model <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -229,13 +210,12 @@
       <div class="footer-links">
         <a href="#product">Product</a>
         <a href="#security">Security</a>
-        <a href="evidence.html">Evidence</a>
         <a href="#boundaries">Boundaries</a>
       </div>
     </div>
     <div class="shell footer-bottom">
       <span>© 2026 Delusion Labs</span>
-      <span>MIT OR Apache-2.0 · Commercial terms are not active</span>
+      <span>Linux-first · Local-only credential custody</span>
     </div>
   </footer>
 </body>
