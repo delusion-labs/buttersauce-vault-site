@@ -103,8 +103,8 @@ bsv init
 # 2. Import a single-repo GitHub App (PKCS#1 or PKCS#8 PEM)
 bsv import-github-app \
   --name github-app-a \
-  --app-id 6450647 \
-  --installation-id 199021776 \
+  --app-id &lt;APP_ID&gt; \
+  --installation-id &lt;INSTALLATION_ID&gt; \
   --repo my-org/allowed-repo \
   --permissions contents:write,pull_requests:write \
   --key-file ~/Downloads/app.private-key.pem
@@ -204,37 +204,45 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           </div>
 
           <div class="viewer-stage">
-            <figure class="viewer-panel active" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault">
-              <img src="assets/marketing/desktop-vault.png" alt="Live Buttersauce Vault desktop window showing five imported credentials and the right-hand Secret details inspector drawer for deploy-staging" width="1080" height="680">
-              <figcaption>
-                <strong>Vault &amp; Secret Inspector</strong>
-                <span>One-way secret custody: inspect credential type, allowed hosts, and repository scope without any "reveal secret" endpoint in the daemon IPC.</span>
-              </figcaption>
-            </figure>
+            <div class="viewer-panel active" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault">
+              <figure>
+                <img src="assets/marketing/desktop-vault.png" alt="Live Buttersauce Vault desktop window showing five imported credentials and the right-hand Secret details inspector drawer for deploy-staging" width="1080" height="680">
+                <figcaption>
+                  <strong>Vault &amp; Secret Inspector</strong>
+                  <span>One-way secret custody: inspect credential type, allowed hosts, and repository scope without any "reveal secret" endpoint in the daemon IPC.</span>
+                </figcaption>
+              </figure>
+            </div>
 
-            <figure class="viewer-panel" role="tabpanel" id="panel-profiles" aria-labelledby="tab-profiles" hidden>
-              <img src="assets/marketing/desktop-profiles.png" alt="Live Buttersauce Vault Profiles view showing expanded daemon-enforced LLM rules and organization policy section" width="1080" height="680" loading="lazy">
-              <figcaption>
-                <strong>Built-in Profiles &amp; Signed Organization Policy</strong>
-                <span>Inspect exact host, method, and denied-path constraints enforced by <code>buttersauce-vaultd</code> alongside read-only <code>/etc/buttersauce-vault/org.bsvpolicy</code> rules.</span>
-              </figcaption>
-            </figure>
+            <div class="viewer-panel" role="tabpanel" id="panel-profiles" aria-labelledby="tab-profiles" hidden>
+              <figure>
+                <img src="assets/marketing/desktop-profiles.png" alt="Live Buttersauce Vault Profiles view showing expanded daemon-enforced LLM rules and organization policy section" width="1080" height="680">
+                <figcaption>
+                  <strong>Built-in Profiles &amp; Signed Organization Policy</strong>
+                  <span>Inspect exact host, method, and denied-path constraints enforced by <code>buttersauce-vaultd</code> alongside read-only <code>/etc/buttersauce-vault/org.bsvpolicy</code> rules.</span>
+                </figcaption>
+              </figure>
+            </div>
 
-            <figure class="viewer-panel" role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger" hidden>
-              <img src="assets/marketing/desktop-ledger.png" alt="Live Buttersauce Vault Live Ledger view showing verified audit events from an offline drill and chain verification controls" width="1080" height="680" loading="lazy">
-              <figcaption>
-                <strong>Live Redacted Audit Ledger</strong>
-                <span>Filter <code>Injected</code>, <code>Scrubbed</code>, <code>Denied</code>, and <code>Tripwire</code> decisions, verify the SHA-256 hash chain, export signed compliance bundles (Pro/Team), or export encrypted vault backups (always free).</span>
-              </figcaption>
-            </figure>
+            <div class="viewer-panel" role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger" hidden>
+              <figure>
+                <img src="assets/marketing/desktop-ledger.png" alt="Live Buttersauce Vault Live Ledger view showing verified audit events from an offline drill and chain verification controls" width="1080" height="680">
+                <figcaption>
+                  <strong>Live Redacted Audit Ledger</strong>
+                  <span>Filter <code>Injected</code>, <code>Scrubbed</code>, <code>Denied</code>, and <code>Tripwire</code> decisions, verify the SHA-256 hash chain, export signed compliance bundles (Pro/Team), or export encrypted vault backups (always free).</span>
+                </figcaption>
+              </figure>
+            </div>
 
-            <figure class="viewer-panel" role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" hidden>
-              <img src="assets/marketing/desktop-approvals.png" alt="Live Buttersauce Vault Tripwire and Approvals view showing a pending run_session challenge with command, repository, vault ID, nonce, and intent SHA-256" width="1080" height="680" loading="lazy">
-              <figcaption>
-                <strong>Tripwire &amp; Paired-Device Ed25519 Approvals</strong>
-                <span>High-impact sessions display the canonical <code>bsv-approval-v1</code> scope—command, hosts, repository, requester UID, vault ID, nonce, and intent SHA-256—and pause until signed by an enrolled Ed25519 key or denied locally.</span>
-              </figcaption>
-            </figure>
+            <div class="viewer-panel" role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" hidden>
+              <figure>
+                <img src="assets/marketing/desktop-approvals.png" alt="Live Buttersauce Vault Tripwire and Approvals view showing a pending run_session challenge with command, repository, vault ID, nonce, and intent SHA-256" width="1080" height="680">
+                <figcaption>
+                  <strong>Tripwire &amp; Paired-Device Ed25519 Approvals</strong>
+                  <span>High-impact sessions display the canonical <code>bsv-approval-v1</code> scope—command, hosts, repository, requester UID, vault ID, nonce, and intent SHA-256—and pause until signed by an enrolled Ed25519 key or denied locally.</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -522,27 +530,27 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
 
         <div class="faq-list">
           <details open>
-            <summary>Why does standalone sandboxing require Bubblewrap &gt;= 0.12.0?</summary>
+            <summary><span>Why does standalone sandboxing require Bubblewrap &gt;= 0.12.0?</span></summary>
             <p>Older Bubblewrap releases (such as <code>0.6.1</code> on Ubuntu 22.04 and <code>0.9.0</code> on Ubuntu 24.04) are affected by <code>CVE-2026-87766</code>. Packaged standalone <code>bsv run</code> fails closed below <code>0.12.0</code> (shipped on Debian 13+) instead of silently pretending an older sandbox is safe.</p>
           </details>
           <details>
-            <summary>Does <code>gh pr create</code> work through the broker?</summary>
+            <summary><span>Does <code>gh pr create</code> work through the broker?</span></summary>
             <p>Yes—in <strong>GitHub App mode</strong>. Because <code>gh</code> relies on <code>POST /graphql</code>, PAT mode blocks <code>/graphql</code> in v1 to avoid building a fragile GraphQL parser around a broad token. In GitHub App mode, the daemon mints a single-repository <code>ghs_</code> token and allows exact <code>POST /graphql</code> on <code>api.github.com</code>, relying on GitHub itself to reject mutations targeting any other repository.</p>
           </details>
           <details>
-            <summary>Can another process running under my Linux UID still use the unlocked vault?</summary>
+            <summary><span>Can another process running under my Linux UID still use the unlocked vault?</span></summary>
             <p>With zero paired approvers enrolled, another same-UID process cannot read vault secrets from disk or IPC, but it can still invoke <code>RunStart</code> while the vault is unlocked. Enrolling an Ed25519 paired approver key (kept off-host or on a separate signing device) closes same-UID session abuse by requiring a single-use signed intent challenge.</p>
           </details>
           <details>
-            <summary>What happens if a Pro or Team license expires?</summary>
+            <summary><span>What happens if a Pro or Team license expires?</span></summary>
             <p>You never lose access to your vault or secrets. All Core operations—including encrypted <code>bsv vault export</code> and <code>bsv vault restore</code>—remain permanently unlocked regardless of license state.</p>
           </details>
           <details>
-            <summary>Does Buttersauce Vault require the Buttersauce IDE?</summary>
+            <summary><span>Does Buttersauce Vault require the Buttersauce IDE?</span></summary>
             <p>No. Vault is a standalone Linux daemon, CLI, and optional desktop companion that wraps any agent, MCP server, or CLI command. If you also run the open-source <a href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Buttersauce IDE</a>, it integrates directly in Settings and <code>buttersauce-ctl doctor</code> without ever touching your vault passphrase.</p>
           </details>
           <details>
-            <summary>How do I report a security vulnerability?</summary>
+            <summary><span>How do I report a security vulnerability?</span></summary>
             <p>Do not open a public issue. Use GitHub Private Vulnerability Reporting or email <a href="mailto:delusionlaboratories@gmail.com">delusionlaboratories@gmail.com</a> with affected version, OS/Bubblewrap version, and sanitized reproduction steps. We aim to acknowledge private reports within 72 hours.</p>
           </details>
         </div>

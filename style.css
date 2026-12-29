@@ -332,6 +332,7 @@ p, h1, h2, h3 { margin-top: 0; }
   overflow: hidden;
 }
 .viewer-panel { margin: 0; }
+.viewer-panel figure { margin: 0; }
 .viewer-panel[hidden] { display: none; }
 .viewer-panel img {
   display: block;
@@ -604,7 +605,6 @@ p, h1, h2, h3 { margin-top: 0; }
 
   /* Mobile stacked comparison cards so Buttersauce Vault column is always visible */
   .comparison-table { background: transparent; border: 0; display: grid; gap: 14px; }
-  .comparison-header { display: none; }
   .comparison-row {
     display: grid;
     grid-template-columns: 1fr;
@@ -613,6 +613,7 @@ p, h1, h2, h3 { margin-top: 0; }
     background: #fffdf8;
     overflow: hidden;
   }
+  .comparison-row.comparison-header { display: none; }
   .comparison-row > * {
     border-right: 0;
     border-bottom: 1px solid var(--line);
