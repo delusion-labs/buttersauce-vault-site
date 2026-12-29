@@ -26,7 +26,8 @@ jobs:
       - name: Build static artifact
         run: |
           mkdir -p _site
-          cp -R *.html *.css *.js assets preview _site/
+          cp -R *.html *.css *.js assets preview ide _site/
+          test -f CNAME && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

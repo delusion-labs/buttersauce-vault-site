@@ -372,15 +372,17 @@ p, h1, h2, h3, figure { margin: 0; }
 .split-pane {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .split-pane + .split-pane {
   border-left: 1px solid var(--border);
 }
 .pane-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 13px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-subtle);
@@ -706,7 +708,7 @@ p, h1, h2, h3, figure { margin: 0; }
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--text-secondary);
-  min-height: 64px;
+  min-height: 86px;
 }
 .tier-features {
   list-style: none;
