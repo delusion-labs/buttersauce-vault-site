@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1F26"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </linearGradient>
+    <linearGradient id="butterA" x1="64" y1="48" x2="192" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="52%" stop-color="#F5C032"/>
+      <stop offset="100%" stop-color="#D9940B"/>
+    </linearGradient>
+    <linearGradient id="shineA" x1="78" y1="62" x2="140" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7CC" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFE066" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Matte graphite squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bgA)" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+  <!-- Sticky melting butter pat with two smooth organic drips -->
+  <path d="M74 60 H182 C194.15 60 204 69.85 204 82 V128 C204 140.15 194.15 150 182 150 H174 C166 150 164 155 164 162 V178 C164 186.84 156.84 194 148 194 C139.16 194 132 186.84 132 178 V158 C132 152 128 150 123 150 H117 C111 150 108 153 108 160 V192 C108 201.94 99.94 210 90 210 C80.06 210 72 201.94 72 192 V156 C72 151.5 69.5 150 66 150 C58.27 150 52 143.73 52 136 V82 C52 69.85 61.85 60 74 60 Z" fill="url(#butterA)"/>
+  <!-- Crisp glossy butter highlight -->
+  <path d="M76 74 H142 C146.4 74 150 77.6 150 82 C150 86.4 146.4 90 142 90 H78 C72.5 90 68 94.5 68 100 V116 C68 120.4 64.4 124 60 124 C55.6 124 52 120.4 52 116 V98 C52 84.7 62.7 74 76 74 Z" fill="url(#shineA)"/>
+  <!-- Detached tiny sticky droplet -->
+  <circle cx="148" cy="212" r="7.5" fill="#E8A918"/>
+</svg>
