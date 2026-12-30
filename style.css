@@ -649,6 +649,64 @@ p, h1, h2, h3, figure { margin: 0; }
   color: var(--text-muted);
 }
 
+/* Reproducible Benchmark Matrix */
+.bench-table td:first-child { width: 32%; }
+.bench-table th:not(:first-child),
+.bench-table td:not(:first-child) {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.bench-table td.bench-pass {
+  color: #4ade80;
+  font-weight: 600;
+}
+.bench-table td.bench-fail {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.bench-table td.bench-meta {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.bench-table tr.bench-total td {
+  border-top: 1px solid var(--border-strong);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+.bench-table tr.bench-total td.col-bsv {
+  color: var(--accent);
+  background: rgba(234, 179, 8, 0.09);
+}
+.bench-meta-bar {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  font: 400 12.5px/1.6 var(--mono);
+  color: var(--text-muted);
+}
+.bench-meta-bar strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.bench-notes {
+  margin: 18px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.bench-notes strong {
+  color: var(--text-secondary);
+  font-weight: 550;
+}
+
 /* Unified Pricing Matrix (1 Architectural Frame, Aligned Columns, Crisp Checkmarks) */
 .pricing-matrix {
   display: grid;
@@ -947,6 +1005,11 @@ p, h1, h2, h3, figure { margin: 0; }
     content: attr(data-label);
     font: 500 11.5px/1 var(--mono);
     color: var(--text-muted);
+  }
+  .bench-table th:not(:first-child),
+  .bench-table td:not(:first-child) {
+    text-align: right;
+    white-space: normal;
   }
 
   .pricing-matrix { grid-template-columns: 1fr; }
