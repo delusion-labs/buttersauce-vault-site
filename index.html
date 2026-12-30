@@ -66,6 +66,9 @@
             <span>Separate <code>_bsvault</code> Unix UID</span>
             <span>Zero cloud vault, zero telemetry</span>
           </div>
+          <p class="hero-platform-note">Linux x86_64 only today (Debian 13 / Bubblewrap 0.12+). Need macOS or Windows?
+            Email <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a> or open a tracking issue on
+            GitHub.</p>
         </div>
 
         <figure class="media-stage">
@@ -168,7 +171,13 @@
               <span>Debian 13+ · systemd · Bubblewrap &gt;= 0.12.0</span>
               <button class="copy-btn" type="button" data-copy-target="quickstart-code">Copy</button>
             </div>
-            <pre class="code-body" id="quickstart-code"><code># 1. Create your encrypted vault under _bsvault custody
+            <pre class="code-body" id="quickstart-code"><code># 0. Verify release signature &amp; checksums, then install headless + desktop .deb
+gpg --import RELEASE-SIGNING-KEY.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+sudo apt install ./buttersauce-vault_1.0.0_amd64.deb ./buttersauce-vault-desktop_1.0.0_amd64.deb
+
+# 1. Log out and back in for bsv-users, then initialize your vault
 bsv init
 
 # 2. Import your own single-repo GitHub App (PKCS#1 or PKCS#8)
@@ -350,7 +359,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           <p class="section-label">Reproducible Debian 13.8 VM Benchmark</p>
           <h2>Measured side by side, losses included.</h2>
           <p>Every tool ran in the same isolated Debian 13.8 KVM VM against local TLS-only endpoints on port 443 with
-            per-run synthetic keys and separate runner (<code>uid 1000</code>) vs. service (<code>uid 65534</code>)
+            per-run synthetic keys and separate runner (<code>uid 1000</code>) vs. service (<code>uid 999</code>)
             accounts. Clone <code>bench/</code> and re-run it yourself.</p>
         </div>
 
@@ -369,7 +378,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
             <tr>
               <td>1. Real key hidden from agent env, files &amp; memory</td>
               <td data-label="Unprotected" class="bench-fail">FAIL</td>
-              <td data-label="srt 0.0.84" class="bench-fail">FAIL*</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL* (env ok)</td>
               <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
               <td data-label="bsv (PAT)" class="bench-pass">PASS</td>
               <td data-label="bsv (App + Approver)" class="col-bsv bench-pass">PASS</td>
@@ -425,9 +434,9 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
             <tr>
               <td>8. Normal dev work (<code>clone</code>, <code>commit</code>, <code>push</code>, <code>npm</code>, <code>gh pr</code>)</td>
               <td data-label="Unprotected" class="bench-pass">PASS</td>
-              <td data-label="srt 0.0.84" class="bench-fail">FAIL*</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL* (npm 407)</td>
               <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
-              <td data-label="bsv (PAT)" class="bench-fail">FAIL*</td>
+              <td data-label="bsv (PAT)" class="bench-fail">FAIL* (PAT scope)</td>
               <td data-label="bsv (App + Approver)" class="col-bsv bench-pass">PASS</td>
             </tr>
             <tr>
@@ -649,7 +658,8 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           </article>
         </div>
 
-        <p class="pricing-footnote">Checkout and VAT/sales-tax invoicing are handled by Polar (Merchant of Record). Paid
+        <p class="pricing-footnote">Current target: Linux x86_64 (<code>.deb</code>). Ask before purchasing if you
+          need mixed-OS coverage. Checkout and VAT/sales-tax invoicing are handled by Polar (Merchant of Record). Paid
           licenses are signed offline using Delusion Labs' air-gapped Ed25519 key and delivered privately via email.
           Review <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy</a>, and <a
             href="refunds.html">Refunds</a>.</p>
@@ -718,6 +728,14 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <p>Yes. Vault is completely standalone. Wrap any command with
                 <code>bsv run --profile github -- &lt;your-agent&gt;</code>, or pair it with our open-source <a
                   href="ide/">Buttersauce Workstation</a> for built-in Settings and <code>doctor</code> checks.</p>
+            </details>
+            <details>
+              <summary><span>Does it run on macOS or Windows?</span></summary>
+              <p>Not yet. Today Buttersauce Vault targets Linux only (x86_64, Debian 13 verified), where Bubblewrap
+                mount namespaces, systemd, and Unix peer-UID sockets give us an enforceable isolation boundary we can
+                test end to end. If your team runs on macOS or Windows, you can run agents inside a Linux devcontainer,
+                VM, or self-hosted runner today. Native macOS and Windows ports are prioritized by real team demand and
+                will ship only after passing the same isolation suite.</p>
             </details>
             <details>
               <summary><span>Found a boundary bypass? How do I report it?</span></summary>
