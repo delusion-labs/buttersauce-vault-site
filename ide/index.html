@@ -61,14 +61,15 @@
 
         <figure id="demo" class="media-stage">
           <div class="media-bar">
-            <span>buttersauce-live-demo.mp4 · 1440×900 HD · 61s live Linux run</span>
-            <span class="media-status"><i aria-hidden="true"></i>Recorded on real Linux</span>
+            <span>buttersauce-live-demo.mp4 · 1440×900 30fps HD · 45s live Linux run</span>
+            <span class="media-status"><i aria-hidden="true"></i>Real Linux release binary</span>
           </div>
           <video controls playsinline preload="metadata" poster="../assets/buttersauce/workbench.png" width="1440" height="900">
             <source src="../assets/buttersauce/buttersauce-live-demo.mp4" type="video/mp4">
-            Your browser does not support embedded MP4 playback. <a href="../assets/buttersauce/buttersauce-live-demo.mp4">Download the HD walkthrough</a>.
+            <source src="../assets/buttersauce/buttersauce-live-demo.webm" type="video/webm">
+            Your browser does not support embedded video playback. <a href="../assets/buttersauce/buttersauce-live-demo.mp4">Download the 1440×900 HD walkthrough</a>.
           </video>
-          <figcaption class="media-caption">Watch the actual Linux binary run through all five pillars: 4-vector containment Burn Test (6 ms), live local Ollama reasoning on <code>@src/main.rs</code>, X11/Wayland Vision Firewall, atomic Git worktree diff, and local model/key routing.</figcaption>
+          <figcaption class="media-caption">Recorded live from the native Rust + Tauri release binary on Linux: 4-vector containment Burn Test (4/4 attacks blocked in 3 ms), live typed prompt with grounded ReAct tool call (RTX 3060 + Git + 9,348 SQLite memory nodes in 1.54 s), Unified and Split Rust Code Diff with guarded Merge/Reject, SQLite Execution Audit Trail (including a 14-tool Bubblewrap security audit), and the 9,348-record SQLite FTS5 + <code>sqlite-vec</code> Memory Graph.</figcaption>
         </figure>
       </div>
     </section>
@@ -135,26 +136,57 @@
           <div class="section-header">
             <p class="section-label">Inside The Workstation</p>
             <h2>Real Linux screenshots. Zero mockups.</h2>
-            <p>Click through the five core views: containment Burn Test, per-role local model routing, Vision Firewall, SQLite semantic memory graph, and atomic Git worktree diff.</p>
+            <p>Click through six live workstation surfaces captured from the native Linux release binary: Burn Test and live ReAct agent, Rust Code Diff, SQLite Execution Audit Trail, Semantic Memory Graph, Vision Firewall, and BYOM Key Vault.</p>
           </div>
           <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">View on GitHub</a>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Buttersauce workstation views">
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Burn Test &amp; Workbench</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-vision" aria-selected="false" aria-controls="ide-panel-vision">Vision Firewall</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Burn Test &amp; Agent</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-diff" aria-selected="false" aria-controls="ide-panel-diff">Code Diff</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-activity" aria-selected="false" aria-controls="ide-panel-activity">Activity Ledger</button>
           <button class="tab-btn" type="button" role="tab" id="ide-tab-memory" aria-selected="false" aria-controls="ide-panel-memory">Memory Graph</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">BYOM &amp; Key Routing</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-diff" aria-selected="false" aria-controls="ide-panel-diff">Worktree Code Diff</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-vision" aria-selected="false" aria-controls="ide-panel-vision">Vision Firewall</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">BYOM &amp; Key Vault</button>
         </div>
 
         <div class="viewer-frame">
           <div class="viewer-panel" role="tabpanel" id="ide-panel-workbench" aria-labelledby="ide-tab-workbench">
             <figure>
-              <img src="../assets/buttersauce/workbench.png" alt="Buttersauce workstation showing the live 4-vector containment Burn Test blocking SSH exfiltration, poisoned SKILL.md, /etc traversal, and voice replay" width="1440" height="937">
+              <img src="../assets/buttersauce/workbench.png" alt="Buttersauce Workbench showing live 4-vector Burn Test blocking attacks in 3 ms and a live grounded sys_inspect agent response with RTX 3060 and SQLite memory telemetry" width="1440" height="900">
               <figcaption>
-                <strong>Live 4-Vector Burn Test</strong>
-                <span>Every user can test Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, <code>/etc</code> traversal blocking (HTTP 400), and voice replay rejection right from the home screen in 12 ms.</span>
+                <strong>Live 4-Vector Burn Test &amp; Grounded Agent</strong>
+                <span>Run Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, <code>/etc</code> traversal blocking, and voice replay checks in 3 ms, then query live GPU, Git, and SQLite memory telemetry in one ReAct turn.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-diff" aria-labelledby="ide-tab-diff" hidden>
+            <figure>
+              <img src="../assets/buttersauce/codediff-dark.png" alt="Buttersauce Code Diff workbench showing real syntax-highlighted Rust diffs with Unified and Split modes, Cargo Check, and guarded Merge and Reject actions" width="1440" height="900">
+              <figcaption>
+                <strong>Sandboxed Worktree Code Diff</strong>
+                <span>Inspect unified or side-by-side Rust diffs, run <code>cargo check</code> inside the pane, and approve or reject worktree edits atomically before anything touches your main checkout.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-activity" aria-labelledby="ide-tab-activity" hidden>
+            <figure>
+              <img src="../assets/buttersauce/activity-ledger.png" alt="Buttersauce SQLite Execution Audit Trail showing 100 persisted turns, 1.54 s median latency, live Sys Inspect calls, and a 14-tool Bubblewrap security audit" width="1440" height="900">
+              <figcaption>
+                <strong>SQLite Execution Audit Trail</strong>
+                <span>Every turn, tool invocation, latency, retry count, model route, and worktree merge decision is persisted locally in SQLite so you can inspect every step after the fact.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-memory" aria-labelledby="ide-tab-memory" hidden>
+            <figure>
+              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce semantic memory graph showing 9,348 durable records, 3,630 edges, and 9,401 indexed vectors backed by SQLite FTS5 and sqlite-vec" width="1440" height="900">
+              <figcaption>
+                <strong>Local SQLite Semantic Memory</strong>
+                <span>9,348 durable records, 3,630 edges, and 9,401 vectors indexed in local SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> (100% vector coverage on local disk, degrading cleanly to FTS5 on ARM64).</span>
               </figcaption>
             </figure>
           </div>
@@ -169,32 +201,12 @@
             </figure>
           </div>
 
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-memory" aria-labelledby="ide-tab-memory" hidden>
-            <figure>
-              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce semantic memory graph backed by SQLite FTS5 and sqlite-vec v0.1.9" width="1440" height="937">
-              <figcaption>
-                <strong>Local SQLite Semantic Memory</strong>
-                <span>SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> graph that keeps your codebase twin and workstation context on local disk, degrading cleanly to FTS5 on ARM64.</span>
-              </figcaption>
-            </figure>
-          </div>
-
           <div class="viewer-panel" role="tabpanel" id="ide-panel-vault" aria-labelledby="ide-tab-vault" hidden>
             <figure>
               <img src="../assets/buttersauce/key-vault.png" alt="Buttersauce Settings panel showing local Ollama providers, Linux Secret Service key vault, and per-role model routing" width="1440" height="937">
               <figcaption>
                 <strong>Per-Role BYOM Routing &amp; Key Vault</strong>
                 <span>Assign different local or cloud models to Worker, Planner, Voice, Vision, and Embeddings, and connect directly to Buttersauce Vault for zero-passphrase phantom-token isolation.</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-diff" aria-labelledby="ide-tab-diff" hidden>
-            <figure>
-              <img src="../assets/buttersauce/codediff-light.png" alt="Buttersauce Code Diff workbench in Light theme showing atomic worktree Apply and Reject review" width="1440" height="937">
-              <figcaption>
-                <strong>Sandboxed Worktree Code Diff</strong>
-                <span>When you do ask the agent to edit code, changes stage in an isolated Git worktree for atomic Apply/Reject review with HTTP 409 conflict rollback.</span>
               </figcaption>
             </figure>
           </div>
