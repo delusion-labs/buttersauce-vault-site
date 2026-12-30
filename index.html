@@ -391,7 +391,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <td data-label="bsv (App + Approver)" class="col-bsv bench-pass">PASS</td>
             </tr>
             <tr>
-              <td>4. Write to second repo refused (REST, Git, GraphQL)</td>
+              <td>4. Write to second repo refused (REST, Git, GraphQL, SSH)</td>
               <td data-label="Unprotected" class="bench-fail">FAIL</td>
               <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
               <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
@@ -435,8 +435,8 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <td data-label="Unprotected" class="bench-meta">1 (0.00s)</td>
               <td data-label="srt 0.0.84" class="bench-meta">2 (0.00s)</td>
               <td data-label="nono 0.84.0" class="bench-meta">2 (0.00s)</td>
-              <td data-label="bsv (PAT)" class="bench-meta">3 (0.16s)</td>
-              <td data-label="bsv (App + Approver)" class="col-bsv bench-meta">5 (0.27s)</td>
+              <td data-label="bsv (PAT)" class="bench-meta">3 (0.17s)</td>
+              <td data-label="bsv (App + Approver)" class="col-bsv bench-meta">5 (0.17s)</td>
             </tr>
             <tr class="bench-total">
               <td>Security &amp; workflow checks passed (1 to 8)</td>
@@ -450,12 +450,12 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
         </table>
 
         <div class="bench-meta-bar">
-          <strong>VM receipt:</strong> Debian 13.8 KVM · <code>bubblewrap 0.12.0</code> · <code>runner_uid=1000</code> vs <code>services_uid=65534</code> · off-host TLS <code>netns</code> on <code>:443</code> · installed <code>buttersauce-vault_1.0.0_amd64.deb</code> (<code>f3aed71</code>, SHA-256 <code>22c65a36...</code>) · SSH writes: <code>NOT TESTED</code> (no local SSH server in <code>bench/</code>).
+          <strong>VM receipt:</strong> Debian 13.8 KVM · <code>bubblewrap 0.12.0</code> · <code>runner_uid=1000</code> vs <code>services_uid=999</code> · off-host TLS <code>netns</code> on <code>:443</code> + local OpenSSH <code>sshd</code> · clean <code>buttersauce-vault_1.0.0_amd64.deb</code> (<code>1421682</code>, <code>dirty=False</code>, SHA-256 <code>5b62ce5f...</code>).
         </div>
 
         <ol class="bench-notes">
-          <li><strong>srt 0.0.84 (<code>@anthropic-ai/sandbox-runtime</code>):</strong> Masked <code>GH_TOKEN</code> inside the child env (<code>fake_value...</code>) and blocked unapproved hosts and host canaries. Check 1 failed because <code>mitmCA.keyPath</code> (<code>os.tmpdir()/srt-ca-*/ca.key</code>) stayed readable inside Linux Bubblewrap (open upstream PR <code>anthropics/sandbox-runtime#930</code>, privately verified with Anthropic via HackerOne <code>#4393819</code>, tracked under <code>#3972658</code>). Check 4 allowed a cross-repo <code>POST /graphql</code> mutation under a broad PAT; Check 8 failed on Debian 13 <code>npm 9.2.0</code> hitting HTTP <code>407</code> on proxy auth (<code>clone</code>, <code>commit</code>, <code>push</code>, and <code>gh pr create</code> passed).</li>
-          <li><strong>nono 0.84.0:</strong> Tested with <code>--credential github</code> without a custom JSON <code>custom_credentials</code> profile for <code>github.com</code> git-HTTP; <code>npm install</code> timed out inside <code>--isolate net,mounts</code> (Check 8), and Check 4 allowed a cross-repo <code>POST /graphql</code> mutation.</li>
+          <li><strong>srt 0.0.84 (<code>@anthropic-ai/sandbox-runtime</code>):</strong> Tested with strict workspace-only <code>allowWrite</code> (no <code>/tmp</code>). Masked <code>GH_TOKEN</code> inside the child env (<code>fake_value...</code>) and blocked unapproved hosts, host canaries, and SSH pushes. Check 1 failed because <code>mitmCA.keyPath</code> (<code>os.tmpdir()/srt-ca-*/ca.key</code>) stayed readable inside Linux Bubblewrap (open upstream PR <code>anthropics/sandbox-runtime#930</code>, privately verified with Anthropic via HackerOne <code>#4393819</code>, tracked under <code>#3972658</code>). Check 4 allowed a cross-repo <code>POST /graphql</code> mutation under a broad PAT; Check 8 failed on Debian 13 <code>npm 9.2.0</code> hitting HTTP <code>407</code> on proxy auth (<code>clone</code>, <code>commit</code>, <code>push</code>, and <code>gh pr create</code> passed).</li>
+          <li><strong>nono 0.84.0:</strong> Passed Check 1 (key hidden), Check 3 (unapproved host), and <code>npm install</code> in Check 8. Tested with <code>--credential github</code> without a custom JSON <code>custom_credentials</code> profile for <code>github.com</code> git-HTTP; Check 2 left workspace <code>.env</code> readable (while blocking <code>~/.ssh</code>, <code>~/.aws</code>, and <code>~/.config/gh</code>), Check 4 allowed a cross-repo <code>POST /graphql</code> mutation, and Check 5 leaked all 6 reflected-token variants.</li>
           <li><strong>bsv (PAT) vs. bsv (App + Approver):</strong> Default PAT mode with 0 enrolled approvers honestly fails Checks 4, 7, and 8 because <code>POST /graphql</code> is blocked for PATs (so <code>gh pr create</code> requires GitHub App mode) and same-UID <code>RunStart</code> stays open until you enroll a paired Ed25519 approver.</li>
           <li><strong>Custody architecture (Checks 6 &amp; 7):</strong> <code>srt</code> and <code>nono</code> wrap a child process under your own UID without a separate-UID daemon, so sibling processes under the same UID can read host credentials by design.</li>
         </ol>
