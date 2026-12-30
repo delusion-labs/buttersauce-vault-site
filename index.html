@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Buttersauce Vault is a local-first Linux credential broker by Delusion Labs. Keep real GitHub, LLM, and package keys inside a separate _bsvault daemon while AI agents only ever touch placeholders inside Bubblewrap.">
+  <meta name="description"
+    content="Buttersauce Vault is a local-first Linux credential broker by Delusion Labs. Keep real GitHub, LLM, and package keys inside a separate _bsvault daemon while AI agents only ever touch placeholders inside Bubblewrap.">
   <meta name="theme-color" content="#090a0c">
   <meta property="og:title" content="Buttersauce Vault | Stop handing AI agents your real keys">
-  <meta property="og:description" content="Separate _bsvault Unix custody, single-repo GitHub App minting across REST/Git/GraphQL, chunked secret scrubbing, and sub-millisecond tripwire teardown on Linux.">
+  <meta property="og:description"
+    content="Separate _bsvault Unix custody, single-repo GitHub App minting across REST/Git/GraphQL, chunked secret scrubbing, and sub-millisecond tripwire teardown on Linux.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://buttersauce.dev/">
   <meta property="og:image" content="https://buttersauce.dev/assets/marketing/desktop-vault.png">
@@ -16,6 +19,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -44,9 +48,14 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Linux · Rust · MIT OR Apache-2.0</p>
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Linux · Rust · MIT OR
+            Apache-2.0</p>
           <h1>Stop handing AI agents<br>the keys to your whole account.</h1>
-          <p class="hero-lead">Right now, running a coding agent or MCP server usually means dropping a broad <code>ghp_</code> token or API key into <code>.env</code> and hoping a poisoned README never asks <code>curl</code> to read it. Buttersauce Vault fixes the actual plumbing: a separate <code>_bsvault</code> Linux daemon locks your real keys in encrypted <code>0600</code> SQLite, hands your agent a fake placeholder inside Bubblewrap, and injects real authority only onto policy-approved TLS wires.</p>
+          <p class="hero-lead">Right now, running a coding agent or MCP server usually means dropping a broad
+            <code>ghp_</code> token or API key into <code>.env</code> and hoping a poisoned README never asks
+            <code>curl</code> to read it. Buttersauce Vault fixes the actual plumbing: a separate <code>_bsvault</code>
+            Linux daemon locks your real keys in encrypted <code>0600</code> SQLite, hands your agent a fake placeholder
+            inside Bubblewrap, and injects real authority only onto policy-approved TLS wires.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#quickstart">See the 60-second proof</a>
             <a class="btn btn-secondary" href="preview/">Click through the live UI</a>
@@ -64,8 +73,12 @@
             <span>buttersauce-vault-desktop</span>
             <span class="media-status"><i aria-hidden="true"></i>Live local daemon</span>
           </div>
-          <img src="assets/marketing/desktop-vault.png" alt="Buttersauce Vault desktop companion connected to a live local daemon showing five imported credentials and the Secret details inspector drawer" width="2160" height="1360">
-          <figcaption class="media-caption">Real capture connected to <code>buttersauce-vaultd</code>. Notice there is no "reveal secret" button. The desktop UI only ever receives metadata, policy rules, and redacted audit events; raw keys never leave the daemon.</figcaption>
+          <img src="assets/marketing/desktop-vault.png"
+            alt="Buttersauce Vault desktop companion connected to a live local daemon showing five imported credentials and the Secret details inspector drawer"
+            width="2160" height="1360">
+          <figcaption class="media-caption">Real capture connected to <code>buttersauce-vaultd</code>. Notice there is
+            no "reveal secret" button. The desktop UI only ever receives metadata, policy rules, and redacted audit
+            events; raw keys never leave the daemon.</figcaption>
         </figure>
       </div>
     </section>
@@ -97,25 +110,42 @@
           <div class="spec-intro">
             <p class="section-label">Why Everyone Else Leaks</p>
             <h2>A sandbox running as your own user is a screen door on a submarine.</h2>
-            <p>Prompt guardrails try to talk an agent out of stealing your token. We assume the agent will eventually get tricked, and make sure there is nothing inside its process worth stealing.</p>
+            <p>Prompt guardrails try to talk an agent out of stealing your token. We assume the agent will eventually
+              get tricked, and make sure there is nothing inside its process worth stealing.</p>
           </div>
 
           <div class="spec-rows">
             <div class="spec-row">
               <h3>1. The Same-UID Trap</h3>
-              <p>Most agent sandboxes and proxy wrappers run under your own Linux user. Any rogue npm postinstall script or sibling process under your UID can still read host configs, environment variables, or the wrapper's own <code>/tmp</code> CA key. We move encrypted SQLite storage (<code>0600</code>, Argon2id + AES-256-GCM) and signing keys under <code>_bsvault</code>, a dedicated system account your shell cannot read. Enroll an Ed25519 approver key and same-UID malware cannot even borrow an unlocked session.</p>
+              <p>Most agent sandboxes and proxy wrappers run under your own Linux user. Any rogue npm postinstall script
+                or sibling process under your UID can still read host configs, environment variables, or the wrapper's
+                own <code>/tmp</code> CA key. We move encrypted SQLite storage (<code>0600</code>, Argon2id +
+                AES-256-GCM) and signing keys under <code>_bsvault</code>, a dedicated system account your shell cannot
+                read. Enroll an Ed25519 approver key and same-UID malware cannot even borrow an unlocked session.</p>
             </div>
             <div class="spec-row">
               <h3>2. Broad PATs and the GraphQL Blind Spot</h3>
-              <p>A GitHub Personal Access Token is a master key to every repository you can touch. Worse, <code>gh pr create</code> talks to <code>POST /graphql</code>, where URL-path allowlists go completely blind. So our PAT mode blocks <code>/graphql</code> outright, while GitHub App mode mints a short-lived, single-repository <code>ghs_</code> token strictly in daemon RAM. GitHub itself then rejects REST, HTTPS Git, and GraphQL mutations aimed at any second repository.</p>
+              <p>A GitHub Personal Access Token is a master key to every repository you can touch. Worse,
+                <code>gh pr create</code> talks to <code>POST /graphql</code>, where URL-path allowlists go completely
+                blind. So our PAT mode blocks <code>/graphql</code> outright, while GitHub App mode mints a short-lived,
+                single-repository <code>ghs_</code> token strictly in daemon RAM. GitHub itself then rejects REST, HTTPS
+                Git, and GraphQL mutations aimed at any second repository.</p>
             </div>
             <div class="spec-row">
               <h3>3. Split-Chunk and Shifted-Base64 Reflection</h3>
-              <p>Clever exfiltration does not need an unapproved domain. A hostile tool or upstream can echo your real secret back across chunked HTTP framing, SSE drops, URL encoding, or Base64 shifted off a 3-byte boundary (like <code>oauth2:&lt;token&gt;</code>). Our proxy decodes transfer framing on the fly and scrubs raw, URL-encoded, standard Base64, and all three Base64 alignment shifts before a byte crosses back into the sandbox.</p>
+              <p>Clever exfiltration does not need an unapproved domain. A hostile tool or upstream can echo your real
+                secret back across chunked HTTP framing, SSE drops, URL encoding, or Base64 shifted off a 3-byte
+                boundary (like <code>oauth2:&lt;token&gt;</code>). Our proxy decodes transfer framing on the fly and
+                scrubs raw, URL-encoded, standard Base64, and all three Base64 alignment shifts before a byte crosses
+                back into the sandbox.</p>
             </div>
             <div class="spec-row">
               <h3>4. No Cloud Middleman, No Silent Fails</h3>
-              <p>You should not depend on a SaaS vendor's uptime just to run <code>git push</code> on your own Linux machine, and a security tool that silently swallows webhook errors is worse than none. Vault runs completely locally, kills the wrapped process tree (including detached grandchildren) in under a millisecond on tripwire or daemon death, checks HTTP status lines on every SIEM webhook, and never locks your own encrypted vault backup behind a subscription.</p>
+              <p>You should not depend on a SaaS vendor's uptime just to run <code>git push</code> on your own Linux
+                machine, and a security tool that silently swallows webhook errors is worse than none. Vault runs
+                completely locally, kills the wrapped process tree (including detached grandchildren) in under a
+                millisecond on tripwire or daemon death, checks HTTP status lines on every SIEM webhook, and never locks
+                your own encrypted vault backup behind a subscription.</p>
             </div>
           </div>
         </div>
@@ -127,7 +157,9 @@
         <div class="section-header">
           <p class="section-label">Don't Trust Copy. Run The Drill.</p>
           <h2>Prove the boundary in 60 seconds, completely offline.</h2>
-          <p><code>bsv drill</code> spins up a local adversarial test against your own daemon: injects a phantom, verifies response scrubbing, triggers a tripwire, kills the child process, and checks the SHA-256 audit chain before you risk a real token.</p>
+          <p><code>bsv drill</code> spins up a local adversarial test against your own daemon: injects a phantom,
+            verifies response scrubbing, triggers a tripwire, kills the child process, and checks the SHA-256 audit
+            chain before you risk a real token.</p>
         </div>
 
         <div class="split-frame">
@@ -165,29 +197,35 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
               <li>
                 <span class="status-tag status-allow">PASS</span>
                 <div>
-                  <strong class="proof-title">Allowed repo: <code>gh repo view</code>, <code>git clone</code>, <code>git push</code>, <code>gh pr create</code></strong>
-                  <span class="proof-detail">Opened PR #1 on real GitHub while sandbox env held only a 390-character <code>ghs_BSV</code> placeholder.</span>
+                  <strong class="proof-title">Allowed repo: <code>gh repo view</code>, <code>git clone</code>,
+                    <code>git push</code>, <code>gh pr create</code></strong>
+                  <span class="proof-detail">Opened PR #1 on real GitHub while sandbox env held only a 390-character
+                    <code>ghs_BSV</code> placeholder.</span>
                 </div>
               </li>
               <li>
                 <span class="status-tag status-deny">403 DENY</span>
                 <div>
                   <strong class="proof-title">Second repo REST <code>PUT</code> and HTTPS <code>git push</code></strong>
-                  <span class="proof-detail">Stopped before leaving the box: <code>repository outside GitHub App scope</code>.</span>
+                  <span class="proof-detail">Stopped before leaving the box:
+                    <code>repository outside GitHub App scope</code>.</span>
                 </div>
               </li>
               <li>
                 <span class="status-tag status-deny">NOT_FOUND</span>
                 <div>
-                  <strong class="proof-title">Second repo <code>POST /graphql</code> query and <code>createRef</code> mutation</strong>
-                  <span class="proof-detail">Even with the second repo's exact global <code>node_id</code>, GitHub rejected the single-repo token.</span>
+                  <strong class="proof-title">Second repo <code>POST /graphql</code> query and <code>createRef</code>
+                    mutation</strong>
+                  <span class="proof-detail">Even with the second repo's exact global <code>node_id</code>, GitHub
+                    rejected the single-repo token.</span>
                 </div>
               </li>
               <li>
                 <span class="status-tag status-allow">CHAIN OK</span>
                 <div>
                   <strong class="proof-title"><code>bsv audit verify</code> after session teardown</strong>
-                  <span class="proof-detail">Every decision sealed in the SHA-256 chain; zero real token bytes ever entered the sandbox.</span>
+                  <span class="proof-detail">Every decision sealed in the SHA-256 chain; zero real token bytes ever
+                    entered the sandbox.</span>
                 </div>
               </li>
             </ul>
@@ -198,19 +236,25 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           <div class="flow-step">
             <span class="flow-num">01</span>
             <h3>Hand the agent a decoy</h3>
-            <p><code>bsv run</code> puts your agent inside Bubblewrap (<code>--unshare-net</code>), blocks <code>~/.ssh</code>, <code>~/.aws</code>, and <code>~/.config/gh</code>, masks untracked <code>.env</code> files, and sets a format-preserving phantom in env so tools behave normally.</p>
+            <p><code>bsv run</code> puts your agent inside Bubblewrap (<code>--unshare-net</code>), blocks
+              <code>~/.ssh</code>, <code>~/.aws</code>, and <code>~/.config/gh</code>, masks untracked <code>.env</code>
+              files, and sets a format-preserving phantom in env so tools behave normally.</p>
             <code class="flow-cmd">GH_TOKEN=ghs_BSV7eU... (placeholder)</code>
           </div>
           <div class="flow-step">
             <span class="flow-num">02</span>
             <h3>Inspect every outbound wire</h3>
-            <p>Traffic leaves solely over a Unix socket to <code>buttersauce-vaultd</code>. The daemon normalizes the host, rejects <code>Host:</code> header smuggling and <code>/%2e%2e/</code> traversal, checks method and repo scope, and verifies Ed25519 approval when required.</p>
+            <p>Traffic leaves solely over a Unix socket to <code>buttersauce-vaultd</code>. The daemon normalizes the
+              host, rejects <code>Host:</code> header smuggling and <code>/%2e%2e/</code> traversal, checks method and
+              repo scope, and verifies Ed25519 approval when required.</p>
             <code class="flow-cmd">check(host, method, path, repo) -&gt; allow</code>
           </div>
           <div class="flow-step">
             <span class="flow-num">03</span>
             <h3>Swap on TLS, scrub back, kill on violation</h3>
-            <p>Real tokens (including HTTP Basic Auth for HTTPS Git) exist only inside the daemon's upstream TLS write. Responses get scrubbed on the way back; an out-of-policy request kills the whole process tree immediately.</p>
+            <p>Real tokens (including HTTP Basic Auth for HTTPS Git) exist only inside the daemon's upstream TLS write.
+              Responses get scrubbed on the way back; an out-of-policy request kills the whole process tree immediately.
+            </p>
             <code class="flow-cmd">swap -&gt; scrub -&gt; chain -&gt; SIGKILL</code>
           </div>
         </div>
@@ -223,55 +267,76 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           <div class="section-header">
             <p class="section-label">Desktop Companion</p>
             <h2>See what your agents are doing, without turning the UI into a leak.</h2>
-            <p>Native Linux Tauri app (Obsidian, Light, High Contrast) that talks to <code>buttersauce-vaultd</code> over Unix IPC. Inspect scopes, verify the audit chain, and sign or deny high-impact runs without raw secrets ever touching a WebView.</p>
+            <p>Native Linux Tauri app (Obsidian, Light, High Contrast) that talks to <code>buttersauce-vaultd</code>
+              over Unix IPC. Inspect scopes, verify the audit chain, and sign or deny high-impact runs without raw
+              secrets ever touching a WebView.</p>
           </div>
           <a class="btn btn-secondary" href="preview/">Click through the live preview</a>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Desktop companion screens">
-          <button class="tab-btn" type="button" role="tab" id="tab-vault" aria-selected="true" aria-controls="panel-vault" data-tab="vault">Vault &amp; Inspector</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-profiles" aria-selected="false" aria-controls="panel-profiles" data-tab="profiles">Profiles &amp; Policy</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-ledger" aria-selected="false" aria-controls="panel-ledger" data-tab="ledger">Live Ledger</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-approvals" aria-selected="false" aria-controls="panel-approvals" data-tab="approvals">Tripwire &amp; Approvals</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-vault" aria-selected="true"
+            aria-controls="panel-vault" data-tab="vault">Vault &amp; Inspector</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-profiles" aria-selected="false"
+            aria-controls="panel-profiles" data-tab="profiles">Profiles &amp; Policy</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-ledger" aria-selected="false"
+            aria-controls="panel-ledger" data-tab="ledger">Live Ledger</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-approvals" aria-selected="false"
+            aria-controls="panel-approvals" data-tab="approvals">Tripwire &amp; Approvals</button>
         </div>
 
         <div class="viewer-frame">
           <div class="viewer-panel" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault">
             <figure>
-              <img src="assets/marketing/desktop-vault.png" alt="Live Buttersauce Vault desktop window showing five imported credentials and the Secret details inspector drawer for deploy-staging" width="2160" height="1360">
+              <img src="assets/marketing/desktop-vault.png"
+                alt="Live Buttersauce Vault desktop window showing five imported credentials and the Secret details inspector drawer for deploy-staging"
+                width="2160" height="1360">
               <figcaption>
                 <strong>One-Way Vault Inspector</strong>
-                <span>Secrets go in and never come back out. Check credential type, allowed hosts, SSH fingerprints, and repository scope without exposing a single secret byte to JavaScript.</span>
+                <span>Secrets go in and never come back out. Check credential type, allowed hosts, SSH fingerprints, and
+                  repository scope without exposing a single secret byte to JavaScript.</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="panel-profiles" aria-labelledby="tab-profiles" hidden>
             <figure>
-              <img src="assets/marketing/desktop-profiles.png" alt="Live Buttersauce Vault Profiles view showing expanded daemon-enforced GitHub rules and organization policy section" width="2160" height="1360">
+              <img src="assets/marketing/desktop-profiles.png"
+                alt="Live Buttersauce Vault Profiles view showing expanded daemon-enforced GitHub rules and organization policy section"
+                width="2160" height="1360">
               <figcaption>
                 <strong>Daemon-Enforced Profiles &amp; Org Policy</strong>
-                <span>Inspect the exact hosts, HTTP methods, and restricted paths compiled into <code>buttersauce-vaultd</code>, plus any signed, root-owned <code>/etc/buttersauce-vault/org.bsvpolicy</code> pack.</span>
+                <span>Inspect the exact hosts, HTTP methods, and restricted paths compiled into
+                  <code>buttersauce-vaultd</code>, plus any signed, root-owned
+                  <code>/etc/buttersauce-vault/org.bsvpolicy</code> pack.</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger" hidden>
             <figure>
-              <img src="assets/marketing/desktop-ledger.png" alt="Live Buttersauce Vault Live Ledger view showing 11 verified audit events including Tripwire and Injected entries" width="2160" height="1360">
+              <img src="assets/marketing/desktop-ledger.png"
+                alt="Live Buttersauce Vault Live Ledger view showing 11 verified audit events including Tripwire and Injected entries"
+                width="2160" height="1360">
               <figcaption>
                 <strong>Live Redacted Audit Ledger</strong>
-                <span>Watch <code>Injected</code>, <code>Scrubbed</code>, <code>Denied</code>, and <code>Tripwire</code> decisions land in real time, verify the SHA-256 hash chain, export signed compliance bundles (Pro/Team), or export encrypted vault backups (always free).</span>
+                <span>Watch <code>Injected</code>, <code>Scrubbed</code>, <code>Denied</code>, and <code>Tripwire</code>
+                  decisions land in real time, verify the SHA-256 hash chain, export signed compliance bundles
+                  (Pro/Team), or export encrypted vault backups (always free).</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" hidden>
             <figure>
-              <img src="assets/marketing/desktop-approvals.png" alt="Live Buttersauce Vault Tripwire and Approvals view showing a live pending run_session challenge for delusion-labs/buttersauce" width="2160" height="1360">
+              <img src="assets/marketing/desktop-approvals.png"
+                alt="Live Buttersauce Vault Tripwire and Approvals view showing a live pending run_session challenge for delusion-labs/buttersauce"
+                width="2160" height="1360">
               <figcaption>
                 <strong>Unforgeable Ed25519 Intent Approvals</strong>
-                <span>High-impact runs pause and show the exact canonical <code>bsv-approval-v1</code> payload (command, hosts, repo, requester UID, vault ID, nonce, intent SHA-256) with a 60-second clock. Same-UID self-approval is rejected by the daemon.</span>
+                <span>High-impact runs pause and show the exact canonical <code>bsv-approval-v1</code> payload (command,
+                  hosts, repo, requester UID, vault ID, nonce, intent SHA-256) with a 60-second clock. Same-UID
+                  self-approval is rejected by the daemon.</span>
               </figcaption>
             </figure>
           </div>
@@ -284,7 +349,8 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
         <div class="section-header">
           <p class="section-label">Side By Side</p>
           <h2>What changes when custody leaves your shell.</h2>
-          <p>Compare an everyday <code>.env</code> setup, a standard sandbox-only wrapper, and Buttersauce Vault in GitHub App + paired-approver mode.</p>
+          <p>Compare an everyday <code>.env</code> setup, a standard sandbox-only wrapper, and Buttersauce Vault in
+            GitHub App + paired-approver mode.</p>
         </div>
 
         <table class="compare-table">
@@ -344,25 +410,35 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           <div class="spec-intro">
             <p class="section-label">What We Refuse To Pretend</p>
             <h2>Honest threat-model boundaries.</h2>
-            <p>Security vendors who claim 100% immunity are either lying or have not read their own kernel man pages. Here is where our Unix boundary actually stops.</p>
+            <p>Security vendors who claim 100% immunity are either lying or have not read their own kernel man pages.
+              Here is where our Unix boundary actually stops.</p>
           </div>
 
           <div class="spec-rows">
             <div class="spec-row">
               <h3>Root, passwordless sudo, and Docker</h3>
-              <p>Nothing living in Linux userspace stops a compromised root account, passwordless <code>sudo</code>, <code>docker</code> group escalation, or a compromised <code>_bsvault</code> service account. Vault protects one human developer per hardened Linux workstation.</p>
+              <p>Nothing living in Linux userspace stops a compromised root account, passwordless <code>sudo</code>,
+                <code>docker</code> group escalation, or a compromised <code>_bsvault</code> service account. Vault
+                protects one human developer per hardened Linux workstation.</p>
             </div>
             <div class="spec-row">
               <h3>Secrets already in Git history</h3>
-              <p>We mask untracked local <code>.env</code> files inside the sandbox, but if a secret was already committed into <code>.git/objects/</code>, <code>git show HEAD:.env</code> can still read it. Rotate it and scrub history.</p>
+              <p>We mask untracked local <code>.env</code> files inside the sandbox, but if a secret was already
+                committed into <code>.git/objects/</code>, <code>git show HEAD:.env</code> can still read it. Rotate it
+                and scrub history.</p>
             </div>
             <div class="spec-row">
               <h3>PATs, raw SSH, and edge bytes</h3>
-              <p>PAT mode blocks <code>/graphql</code> rather than pretending a regex can safely parse arbitrary GraphQL. Raw <code>SSH_AUTH_SOCK</code> does not carry repository metadata, so it stays host/session-scoped while GitHub writes belong on HTTPS GitHub App mode. Shifted Base64 scrubbing wipes the pure-secret interior while 1 or 2 mixed boundary bytes can remain.</p>
+              <p>PAT mode blocks <code>/graphql</code> rather than pretending a regex can safely parse arbitrary
+                GraphQL. Raw <code>SSH_AUTH_SOCK</code> does not carry repository metadata, so it stays
+                host/session-scoped while GitHub writes belong on HTTPS GitHub App mode. Shifted Base64 scrubbing wipes
+                the pure-secret interior while 1 or 2 mixed boundary bytes can remain.</p>
             </div>
             <div class="spec-row">
               <h3>Bubblewrap 0.12.0 hard floor</h3>
-              <p>Ubuntu 22.04 (<code>0.6.1</code>) and 24.04 (<code>0.9.0</code>) ship older Bubblewrap builds affected by <code>CVE-2026-87766</code>. Packaged standalone <code>bsv run</code> fails closed below <code>0.12.0</code> (Debian 13+) instead of quietly pretending an older sandbox is safe.</p>
+              <p>Ubuntu 22.04 (<code>0.6.1</code>) and 24.04 (<code>0.9.0</code>) ship older Bubblewrap builds affected
+                by <code>CVE-2026-87766</code>. Packaged standalone <code>bsv run</code> fails closed below
+                <code>0.12.0</code> (Debian 13+) instead of quietly pretending an older sandbox is safe.</p>
             </div>
           </div>
         </div>
@@ -374,7 +450,9 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
         <div class="section-header">
           <p class="section-label">Pricing &amp; Offline Licensing</p>
           <h2>Core custody is free forever. Pay only for compliance exports, teams, or rollout.</h2>
-          <p>Core is <code>MIT OR Apache-2.0</code>. Paid tiers use offline Ed25519-signed license files via Polar with zero license servers and zero phone-home. Even if a license expires, your vault and encrypted backup export stay 100% unlocked.</p>
+          <p>Core is <code>MIT OR Apache-2.0</code>. Paid tiers use offline Ed25519-signed license files via Polar with
+            zero license servers and zero phone-home. Even if a license expires, your vault and encrypted backup export
+            stay 100% unlocked.</p>
         </div>
 
         <div class="pricing-matrix">
@@ -382,14 +460,30 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
             <div class="tier-head">
               <div class="tier-name"><span>Core</span><span class="tier-note">Open Source</span></div>
               <div class="tier-price"><strong>Free</strong><span>MIT OR Apache-2.0</span></div>
-              <p class="tier-desc">Full separate-UID credential custody, Bubblewrap isolation, and desktop companion for individual Linux builders.</p>
+              <p class="tier-desc">Full separate-UID credential custody, Bubblewrap isolation, and desktop companion for
+                individual Linux builders.</p>
             </div>
             <ul class="tier-features">
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Separate-UID <code>_bsvault</code> encrypted daemon</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Single-repo GitHub App minting, API &amp; SSH imports</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Phantom proxy, response scrubber &amp; tripwire kill</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offline <code>bsv drill</code> &amp; native desktop companion</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Always-free encrypted vault export and restore</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Separate-UID <code>_bsvault</code> encrypted daemon</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Single-repo GitHub App minting, API &amp; SSH imports</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Phantom proxy, response scrubber &amp; tripwire kill</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Offline <code>bsv drill</code> &amp; native desktop companion</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Always-free encrypted vault export and restore</span></li>
             </ul>
             <a class="btn btn-secondary btn-full" href="#quickstart">Start with Core</a>
           </article>
@@ -398,52 +492,109 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
             <div class="tier-head">
               <div class="tier-name"><span>Pro</span><span class="tier-note">1 Developer</span></div>
               <div class="tier-price"><strong>$99</strong><span>/ year</span></div>
-              <p class="tier-desc">Offline Ed25519 license for solo engineers and consultants who need signed compliance audit bundles.</p>
+              <p class="tier-desc">Offline Ed25519 license for solo engineers and consultants who need signed compliance
+                audit bundles.</p>
             </div>
             <ul class="tier-features">
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Core</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signed compliance audit export (<code>bsv audit export</code>)</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offline Ed25519 verification with zero phone-home</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Direct maintainer support via <code>support@buttersauce.dev</code></span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>14-day full refund through Polar</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Everything in Core</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Signed compliance audit export (<code>bsv audit export</code>)</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Offline Ed25519 verification with zero phone-home</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Direct maintainer support via <code>support@buttersauce.dev</code></span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>14-day full refund through Polar</span></li>
             </ul>
-            <a class="btn btn-accent btn-full" href="https://buy.polar.sh/polar_cl_gPDZcd3kdXqcsV8oiMegEZrBDdwLzTRMAntyN0srB8Q" target="_blank" rel="noreferrer">Purchase Pro</a>
+            <a class="btn btn-accent btn-full"
+              href="https://buy.polar.sh/polar_cl_gPDZcd3kdXqcsV8oiMegEZrBDdwLzTRMAntyN0srB8Q" target="_blank"
+              rel="noreferrer">Purchase Pro</a>
           </article>
 
           <article class="tier">
             <div class="tier-head">
               <div class="tier-name"><span>Team</span><span class="tier-note">Up to 10 Devs</span></div>
               <div class="tier-price"><strong>$499</strong><span>/ year</span></div>
-              <p class="tier-desc">Commercial team license with contractual seat coverage, priority support, and signed policy-pack help.</p>
+              <p class="tier-desc">Commercial team license with contractual seat coverage, priority support, and signed
+                policy-pack help.</p>
             </div>
             <ul class="tier-features">
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offline Ed25519 license for up to 10 developers</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signed compliance audit bundle exports</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Priority engineering support</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hands-on signed <code>.bsvpolicy</code> &amp; SIEM onboarding</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>14-day full refund through Polar</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Offline Ed25519 license for up to 10 developers</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Signed compliance audit bundle exports</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Priority engineering support</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Hands-on signed <code>.bsvpolicy</code> &amp; SIEM onboarding</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>14-day full refund through Polar</span></li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="https://buy.polar.sh/polar_cl_x42DH0riTThrxsFGZUmTD5VeFj4vMfppCfWOs0HoKFt" target="_blank" rel="noreferrer">Purchase Team</a>
+            <a class="btn btn-secondary btn-full"
+              href="https://buy.polar.sh/polar_cl_x42DH0riTThrxsFGZUmTD5VeFj4vMfppCfWOs0HoKFt" target="_blank"
+              rel="noreferrer">Purchase Team</a>
           </article>
 
           <article class="tier">
             <div class="tier-head">
               <div class="tier-name"><span>Enterprise</span><span class="tier-note">Deployment</span></div>
               <div class="tier-price"><strong>$1,500</strong><span>one-time setup</span></div>
-              <p class="tier-desc">Scoped engineering rollout for Linux fleets, signed organization policies, and acceptance verification.</p>
+              <p class="tier-desc">Scoped engineering rollout for Linux fleets, signed organization policies, and
+                acceptance verification.</p>
             </div>
             <ul class="tier-features">
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Debian 13, systemd &amp; Bubblewrap fleet rollout audit</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Single-repo GitHub App &amp; LLM broker integration</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signed <code>.bsvpolicy</code> pack &amp; SIEM checkpoint wiring</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Documented <code>bsv drill</code> acceptance run &amp; handoff</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom multi-seat licensing via <code>enterprise@buttersauce.dev</code></span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Debian 13, systemd &amp; Bubblewrap fleet rollout audit</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Single-repo GitHub App &amp; LLM broker integration</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Signed <code>.bsvpolicy</code> pack &amp; SIEM checkpoint wiring</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Documented <code>bsv drill</code> acceptance run &amp; handoff</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Custom multi-seat licensing via <code>enterprise@buttersauce.dev</code></span></li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="https://buy.polar.sh/polar_cl_Pvyk5Spgz1DdzUTOftKoQDng6GJQ2VXQt6S0r0vu06r" target="_blank" rel="noreferrer">Book Enterprise Setup</a>
+            <a class="btn btn-secondary btn-full"
+              href="https://buy.polar.sh/polar_cl_Pvyk5Spgz1DdzUTOftKoQDng6GJQ2VXQt6S0r0vu06r" target="_blank"
+              rel="noreferrer">Book Enterprise Setup</a>
           </article>
         </div>
 
-        <p class="pricing-footnote">Checkout and VAT/sales-tax invoicing are handled by Polar (Merchant of Record). Paid licenses are signed offline using Delusion Labs' air-gapped Ed25519 key and delivered privately via email. Review <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy</a>, and <a href="refunds.html">Refunds</a>.</p>
+        <p class="pricing-footnote">Checkout and VAT/sales-tax invoicing are handled by Polar (Merchant of Record). Paid
+          licenses are signed offline using Delusion Labs' air-gapped Ed25519 key and delivered privately via email.
+          Review <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy</a>, and <a
+            href="refunds.html">Refunds</a>.</p>
       </div>
     </section>
 
@@ -453,11 +604,14 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
           <div>
             <p class="section-label">Also From Delusion Labs</p>
             <h2>Meet Buttersauce: a local Linux AI workstation built in Rust.</h2>
-            <p>Vault started inside Buttersauce, our open-source Rust + Tauri personal desktop operator (57.3 MB idle RSS, live X11/Wayland Screen Sight + Vision Firewall, local voice biometrics, SQLite memory graph, 5-mode Autonomy, and 1-click Burn Test). Watch the live demo.</p>
+            <p>Vault started inside Buttersauce, our open-source Rust + Tauri personal desktop operator (57.3 MB idle
+              RSS, live X11/Wayland Screen Sight + Vision Firewall, local voice biometrics, SQLite memory graph, 5-mode
+              Autonomy, and 1-click Burn Test). Watch the live demo.</p>
           </div>
           <div class="ide-banner-actions">
             <a class="btn btn-primary" href="ide/">Explore Buttersauce</a>
-            <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">GitHub Source</a>
+            <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank"
+              rel="noreferrer">GitHub Source</a>
           </div>
         </div>
       </div>
@@ -474,28 +628,45 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
 
           <div class="faq-rows">
             <details open>
-              <summary><span>Why should I create my own GitHub App instead of logging into a hosted Delusion Labs App?</span></summary>
-              <p>Because if we hosted the GitHub App, we would hold the RSA private key that mints tokens for your repos. Having you create your own private App takes two minutes and means Delusion Labs has zero access to your code, your keys, or your tokens.</p>
+              <summary><span>Why should I create my own GitHub App instead of logging into a hosted Delusion Labs
+                  App?</span></summary>
+              <p>Because if we hosted the GitHub App, we would hold the RSA private key that mints tokens for your
+                repos. Having you create your own private App takes two minutes and means Delusion Labs has zero access
+                to your code, your keys, or your tokens.</p>
             </details>
             <details>
-              <summary><span>Does <code>gh pr create</code> actually work without turning off repo scoping?</span></summary>
-              <p>Yes, in GitHub App mode. Because <code>gh</code> relies on <code>POST /graphql</code>, PAT mode blocks <code>/graphql</code> outright. GitHub App mode mints a 1-hour single-repository <code>ghs_</code> token and allows exact <code>POST /graphql</code> to <code>api.github.com</code>, letting GitHub enforce repository isolation upstream.</p>
+              <summary><span>Does <code>gh pr create</code> actually work without turning off repo scoping?</span>
+              </summary>
+              <p>Yes, in GitHub App mode. Because <code>gh</code> relies on <code>POST /graphql</code>, PAT mode blocks
+                <code>/graphql</code> outright. GitHub App mode mints a 1-hour single-repository <code>ghs_</code> token
+                and allows exact <code>POST /graphql</code> to <code>api.github.com</code>, letting GitHub enforce
+                repository isolation upstream.</p>
             </details>
             <details>
-              <summary><span>Why do you refuse to run packaged sandboxes on stock Ubuntu 22.04 or 24.04 Bubblewrap?</span></summary>
-              <p>Stock Ubuntu 22.04 ships <code>bwrap 0.6.1</code> and 24.04 ships <code>0.9.0</code>, both affected by <code>CVE-2026-87766</code>. Silently running on a vulnerable sandbox defeats the point of a security boundary, so packaged standalone mode requires <code>bubblewrap &gt;= 0.12.0</code> (Debian 13+).</p>
+              <summary><span>Why do you refuse to run packaged sandboxes on stock Ubuntu 22.04 or 24.04
+                  Bubblewrap?</span></summary>
+              <p>Stock Ubuntu 22.04 ships <code>bwrap 0.6.1</code> and 24.04 ships <code>0.9.0</code>, both affected by
+                <code>CVE-2026-87766</code>. Silently running on a vulnerable sandbox defeats the point of a security
+                boundary, so packaged standalone mode requires <code>bubblewrap &gt;= 0.12.0</code> (Debian 13+).</p>
             </details>
             <details>
               <summary><span>What happens if I never buy a Pro license, or let one expire?</span></summary>
-              <p>Nothing breaks. Every Core custody feature, including encrypted <code>bsv vault export</code> and <code>bsv vault restore</code>, works forever without a license. Paid tiers only unlock signed compliance audit bundles and team/enterprise support.</p>
+              <p>Nothing breaks. Every Core custody feature, including encrypted <code>bsv vault export</code> and
+                <code>bsv vault restore</code>, works forever without a license. Paid tiers only unlock signed
+                compliance audit bundles and team/enterprise support.</p>
             </details>
             <details>
               <summary><span>Can I use Vault with Claude Code, Codex, Aider, or my own MCP scripts?</span></summary>
-              <p>Yes. Vault is completely standalone. Wrap any command with <code>bsv run --profile github -- &lt;your-agent&gt;</code>, or pair it with our open-source <a href="ide/">Buttersauce Workstation</a> for built-in Settings and <code>doctor</code> checks.</p>
+              <p>Yes. Vault is completely standalone. Wrap any command with
+                <code>bsv run --profile github -- &lt;your-agent&gt;</code>, or pair it with our open-source <a
+                  href="ide/">Buttersauce Workstation</a> for built-in Settings and <code>doctor</code> checks.</p>
             </details>
             <details>
               <summary><span>Found a boundary bypass? How do I report it?</span></summary>
-              <p>Do not open a public GitHub issue. Email <a href="mailto:security@buttersauce.dev">security@buttersauce.dev</a> or use GitHub Private Vulnerability Reporting with affected version, OS/Bubblewrap version, and sanitized repro steps. We aim to acknowledge reports within 72 hours.</p>
+              <p>Do not open a public GitHub issue. Email <a
+                  href="mailto:security@buttersauce.dev">security@buttersauce.dev</a> or use GitHub Private
+                Vulnerability Reporting with affected version, OS/Bubblewrap version, and sanitized repro steps. We aim
+                to acknowledge reports within 72 hours.</p>
             </details>
           </div>
         </div>
@@ -511,7 +682,8 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
             <img src="assets/buttersauce.svg" alt="" width="28" height="28">
             <span>Buttersauce <span class="brand-sub">Vault</span></span>
           </a>
-          <p class="footer-desc">Local-first Linux credential broker built by Delusion Labs. Dual-licensed MIT OR Apache-2.0.</p>
+          <p class="footer-desc">Local-first Linux credential broker built by Delusion Labs. Dual-licensed MIT OR
+            Apache-2.0.</p>
         </div>
 
         <div class="footer-cols">
@@ -546,4 +718,5 @@ bsv run --profile github --github-app github-app-a -- gh pr create</code></pre>
     </div>
   </footer>
 </body>
+
 </html>

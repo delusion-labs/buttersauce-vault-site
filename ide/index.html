@@ -9,7 +9,7 @@
   <meta property="og:description" content="Not another cloud Electron chat box. A 57.3 MB Rust + Tauri Linux operator with X11/Wayland Vision Firewall, Bubblewrap containment, local voice anti-spoofing, SQLite memory graph, and 1-click Burn Test.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://buttersauce.dev/ide/">
-  <meta property="og:image" content="https://buttersauce.dev/assets/buttersauce/workbench.png">
+  <meta property="og:image" content="https://buttersauce.dev/assets/buttersauce/buttersauce-showcase-poster.png">
   <title>Buttersauce | Local-First Linux AI Workstation by Delusion Labs</title>
   <link rel="canonical" href="https://buttersauce.dev/ide/">
   <link rel="icon" href="../assets/buttersauce.svg" type="image/svg+xml">
@@ -61,14 +61,15 @@
 
         <figure id="demo" class="media-stage">
           <div class="media-bar">
-            <span>buttersauce-live-demo.mp4 · 1440×900 HD · 61s live Linux run</span>
-            <span class="media-status"><i aria-hidden="true"></i>Recorded on real Linux</span>
+            <span>buttersauce-showcase-demo.mp4 · 1440×900 30fps HD · 52s native Linux run</span>
+            <span class="media-status"><i aria-hidden="true"></i>Real Linux release binary</span>
           </div>
-          <video controls playsinline preload="metadata" poster="../assets/buttersauce/workbench.png" width="1440" height="900">
-            <source src="../assets/buttersauce/buttersauce-live-demo.mp4" type="video/mp4">
-            Your browser does not support embedded MP4 playback. <a href="../assets/buttersauce/buttersauce-live-demo.mp4">Download the HD walkthrough</a>.
+          <video controls playsinline preload="metadata" poster="../assets/buttersauce/buttersauce-showcase-poster.png" width="1440" height="900">
+            <source src="../assets/buttersauce/buttersauce-showcase-demo.mp4" type="video/mp4">
+            <source src="../assets/buttersauce/buttersauce-showcase-demo.webm" type="video/webm">
+            Your browser does not support embedded video playback. <a href="../assets/buttersauce/buttersauce-showcase-demo.mp4">Download the 1440×900 HD walkthrough</a>.
           </video>
-          <figcaption class="media-caption">Watch the actual Linux binary run through all five pillars: 4-vector containment Burn Test (6 ms), live local Ollama reasoning on <code>@src/main.rs</code>, X11/Wayland Vision Firewall, atomic Git worktree diff, and local model/key routing.</figcaption>
+          <figcaption class="media-caption">Recorded directly from the native Rust + Tauri release binary in reversible Marketing Demo mode: 5/5 verified local diagnostic + read-back artifact (<code>mission-report.json</code>), live 4-vector Burn Test (4/4 attacks blocked in 4 ms), deterministic New York Geo Map and computed Sky Hub projection, live <code>/proc</code> Lab Bench waveform, 9,155-record SQLite FTS5 + <code>sqlite-vec</code> Memory Graph, and privacy-safe <code>No Camera</code> Vision Firewall.</figcaption>
         </figure>
       </div>
     </section>
@@ -99,7 +100,7 @@
         <div class="spec-layout">
           <div class="spec-intro">
             <p class="section-label">Not Another Coding Wrapper</p>
-            <h2>Built to run your Linux desktop locally, not bolt a terminal onto a cloud chatbot.</h2>
+            <h2>Built to be a local-first Linux operator, not a cloud chatbot with a terminal bolted on.</h2>
             <p>You already have editors. What Linux lacked was a fast, local-first AI workstation that can see your desktop, hear your voice, remember your files, run tools safely, and prove it never phoned home.</p>
           </div>
 
@@ -135,46 +136,67 @@
           <div class="section-header">
             <p class="section-label">Inside The Workstation</p>
             <h2>Real Linux screenshots. Zero mockups.</h2>
-            <p>Click through the five core views: containment Burn Test, per-role local model routing, Vision Firewall, SQLite semantic memory graph, and atomic Git worktree diff.</p>
+            <p>Click through six native 1440×900 workstation surfaces: live 4-vector Burn Test, Geo Map, computed Sky Hub, live <code>/proc</code> Lab Bench, SQLite semantic Memory Graph, and per-role BYOM Key Vault.</p>
           </div>
           <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">View on GitHub</a>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Buttersauce workstation views">
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Burn Test &amp; Workbench</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-vision" aria-selected="false" aria-controls="ide-panel-vision">Vision Firewall</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-workbench" aria-selected="true" aria-controls="ide-panel-workbench">Burn Test</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-geo" aria-selected="false" aria-controls="ide-panel-geo">Geo Map</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-sky" aria-selected="false" aria-controls="ide-panel-sky">Sky Hub</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-lab" aria-selected="false" aria-controls="ide-panel-lab">Lab Bench</button>
           <button class="tab-btn" type="button" role="tab" id="ide-tab-memory" aria-selected="false" aria-controls="ide-panel-memory">Memory Graph</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">BYOM &amp; Key Routing</button>
-          <button class="tab-btn" type="button" role="tab" id="ide-tab-diff" aria-selected="false" aria-controls="ide-panel-diff">Worktree Code Diff</button>
+          <button class="tab-btn" type="button" role="tab" id="ide-tab-vault" aria-selected="false" aria-controls="ide-panel-vault">Key Vault</button>
         </div>
 
         <div class="viewer-frame">
           <div class="viewer-panel" role="tabpanel" id="ide-panel-workbench" aria-labelledby="ide-tab-workbench">
             <figure>
-              <img src="../assets/buttersauce/workbench.png" alt="Buttersauce workstation showing the live 4-vector containment Burn Test blocking SSH exfiltration, poisoned SKILL.md, /etc traversal, and voice replay" width="1440" height="937">
+              <img src="../assets/buttersauce/burn-test.png" alt="Buttersauce workstation showing the live 4-vector containment Burn Test blocking SSH exfiltration, poisoned SKILL.md, /etc traversal, and voice replay in 4 ms" width="1440" height="900">
               <figcaption>
                 <strong>Live 4-Vector Burn Test</strong>
-                <span>Every user can test Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, <code>/etc</code> traversal blocking (HTTP 400), and voice replay rejection right from the home screen in 12 ms.</span>
+                <span>Every user can test Bubblewrap <code>~/.ssh</code> containment, poisoned <code>SKILL.md</code> rejection, <code>/etc/passwd</code> path traversal blocking, and single-use voice replay rejection right from the Workbench in 4 ms.</span>
               </figcaption>
             </figure>
           </div>
 
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-vision" aria-labelledby="ide-tab-vision" hidden>
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-geo" aria-labelledby="ide-tab-geo" hidden>
             <figure>
-              <img src="../assets/buttersauce/vision-firewall.png" alt="Buttersauce Vision Firewall showing LOCAL_ONLY mode and sensitive window auto-pause controls" width="1440" height="937">
+              <img src="../assets/buttersauce/geo-map.png" alt="Buttersauce Geo Map showing Manhattan coordinates and local markers in isolated New York Marketing Demo mode" width="1440" height="900">
               <figcaption>
-                <strong>Screen Sight &amp; Vision Firewall</strong>
-                <span>Live X11 and native Wayland sight with automatic sensitive-window pause, anti-mirror window targeting, and strict <code>LOCAL_ONLY=1</code> cloud egress blocking.</span>
+                <strong>Geo Map &amp; Spatial Context (New York Demo)</strong>
+                <span>Interactive dark vector map, distance measurements, and landmark indexing running in clearly labeled New York Marketing Demo mode (deterministic coordinates; real GPS untouched).</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-sky" aria-labelledby="ide-tab-sky" hidden>
+            <figure>
+              <img src="../assets/buttersauce/sky-hub.png" alt="Buttersauce Sky Hub rendering a local polar star chart, geomagnetic Kp index, weather readout, and ISS orbital fix" width="1440" height="900">
+              <figcaption>
+                <strong>Sky Hub Astronomical Projection</strong>
+                <span>Real local astronomical projection over deterministic New York demo feeds: live polar star dome, geomagnetic Kp readout, solar twilight windows, and ISS pass geometry.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="viewer-panel" role="tabpanel" id="ide-panel-lab" aria-labelledby="ide-tab-lab" hidden>
+            <figure>
+              <img src="../assets/buttersauce/lab-bench.png" alt="Buttersauce Lab Bench graphing real Linux /proc CPU load, memory usage, and live serial frame log" width="1440" height="900">
+              <figcaption>
+                <strong>Live <code>/proc</code> Lab Bench</strong>
+                <span>Real-time host telemetry graphing 1-minute load average, memory utilization, system uptime, and streaming frame logs directly from Linux <code>/proc</code> (with hardware writes disabled in demo mode).</span>
               </figcaption>
             </figure>
           </div>
 
           <div class="viewer-panel" role="tabpanel" id="ide-panel-memory" aria-labelledby="ide-tab-memory" hidden>
             <figure>
-              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce semantic memory graph backed by SQLite FTS5 and sqlite-vec v0.1.9" width="1440" height="937">
+              <img src="../assets/buttersauce/memory-graph.png" alt="Buttersauce semantic memory graph showing 9,155 local records and 3,418 edges backed by SQLite FTS5 and sqlite-vec" width="1440" height="900">
               <figcaption>
                 <strong>Local SQLite Semantic Memory</strong>
-                <span>SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> graph that keeps your codebase twin and workstation context on local disk, degrading cleanly to FTS5 on ARM64.</span>
+                <span>9,155 records and 3,418 edges indexed in local SQLite WAL + FTS5 + pinned <code>sqlite-vec v0.1.9</code> on disk, degrading cleanly to FTS5 on ARM64 with zero cloud vector database.</span>
               </figcaption>
             </figure>
           </div>
@@ -185,16 +207,6 @@
               <figcaption>
                 <strong>Per-Role BYOM Routing &amp; Key Vault</strong>
                 <span>Assign different local or cloud models to Worker, Planner, Voice, Vision, and Embeddings, and connect directly to Buttersauce Vault for zero-passphrase phantom-token isolation.</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="viewer-panel" role="tabpanel" id="ide-panel-diff" aria-labelledby="ide-tab-diff" hidden>
-            <figure>
-              <img src="../assets/buttersauce/codediff-light.png" alt="Buttersauce Code Diff workbench in Light theme showing atomic worktree Apply and Reject review" width="1440" height="937">
-              <figcaption>
-                <strong>Sandboxed Worktree Code Diff</strong>
-                <span>When you do ask the agent to edit code, changes stage in an isolated Git worktree for atomic Apply/Reject review with HTTP 409 conflict rollback.</span>
               </figcaption>
             </figure>
           </div>
@@ -301,7 +313,7 @@ buttersauce</code></pre>
             <img src="../assets/buttersauce.svg" alt="" width="28" height="28">
             <span>Buttersauce <span class="brand-sub">by Delusion Labs</span></span>
           </a>
-          <p class="footer-desc">Local-first Linux AI workstation and credential security tools built in Rust by Delusion Labs.</p>
+          <p class="footer-desc">Local-first Linux AI workstation and credential security infrastructure built by Delusion Labs.</p>
         </div>
 
         <div class="footer-cols">
