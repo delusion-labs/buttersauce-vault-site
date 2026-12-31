@@ -1,0 +1,6 @@
+Contact: mailto:security@buttersauce.dev
+Contact: mailto:support@buttersauce.dev
+Expires: 2027-12-31T00:00:00Z
+Policy: https://github.com/delusion-labs/buttersauce-vault/blob/main/SECURITY.md
+Canonical: https://buttersauce.dev/.well-known/security.txt
+Preferred-Languages: en

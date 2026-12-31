@@ -70,7 +70,7 @@
             <div id="org-constraints" class="policy-details"></div>
           </section>
           <section id="ledger" class="view" hidden>
-            <div class="toolbar"><label class="sr-only" for="filter">Filter decisions</label><select id="filter"><option value="">All decisions</option><option value="tripwire">Tripwire</option><option value="deny">Denied</option><option value="inject">Injected</option><option value="scrub">Scrubbed</option></select><span id="ledger-summary" class="toolbar-summary">Hosts and paths are redacted</span><button id="verify" class="button" type="button">Verify chain</button><button id="export-audit" class="button" type="button">Export signed bundle</button><button id="show-backup" class="button" type="button">Export backup</button></div>
+            <div class="toolbar"><label class="sr-only" for="filter">Filter decisions</label><select id="filter"><option value="">All decisions</option><option value="tripwire">Tripwire</option><option value="deny">Denied</option><option value="inject">Injected</option><option value="scrub">Blocked reflection</option></select><span id="ledger-summary" class="toolbar-summary">Hosts and paths are redacted</span><button id="verify" class="button" type="button">Verify chain</button><button id="export-audit" class="button" type="button">Export signed bundle</button><button id="show-backup" class="button" type="button">Export backup</button></div>
             <form id="export-backup" class="inline-form" hidden>
               <div class="inline-field"><label for="backup-vault-passphrase">Current vault passphrase</label><input id="backup-vault-passphrase" name="vault_passphrase" type="password" autocomplete="off" placeholder="Current vault passphrase" required></div>
               <div class="inline-field"><label for="backup-passphrase">New backup passphrase</label><input id="backup-passphrase" name="export_passphrase" type="password" autocomplete="off" placeholder="Encrypt backup file with" required></div>
@@ -94,14 +94,14 @@
             <div id="drill-result" class="inline-result receipt" role="status" aria-live="polite"></div>
             <div class="section-bar"><h2>Pending approvals</h2><span id="pending-count" class="muted">0 pending</span></div>
             <div class="section-note">
-              <p>Sessions started with <code>bsv run --require-approval</code> pause until verified by an enrolled Ed25519 approver key. Same-user auto-approval is disabled.</p>
+              <p>Once an approver is paired, every session that carries a credential pauses until a signature produced by <code>bsv-approver</code> is pasted. Same-user auto-approval is disabled. This does not protect against root or against same-user debugging if the OS allows ptrace.</p>
               <ol class="approval-steps">
-                <li>Copy the canonical challenge below and inspect the command, hosts, repository, and intent SHA-256 on your separate signing device or key tool.</li>
-                <li>Sign the copied <code>bsv-approval-v1</code> payload with your paired Ed25519 private key.</li>
+                <li>Copy the canonical challenge below and inspect the command, hosts, repository, and intent SHA-256.</li>
+                <li>Sign the copied <code>bsv-approval-v1</code> payload with <code>bsv-approver</code>, ideally on a separate device.</li>
                 <li>Paste the key ID and 128-character hex signature to allow, or click <strong>Deny</strong> locally.</li>
               </ol>
             </div>
-            <ul id="pending" class="approval-list"></ul><div id="pending-empty" class="empty-state">No pending approvals. Use <code>bsv run --require-approval</code> to gate high-impact sessions.</div>
+            <ul id="pending" class="approval-list"></ul><div id="pending-empty" class="empty-state">No pending approvals. Pair an approver so credential sessions require a signed approval.</div>
             <div class="section-bar"><h2>Security activity</h2><span class="muted">Tripwire kills and policy denials</span></div>
             <ul id="alert-rows" class="activity-list"></ul><div id="alerts-empty" class="empty-state">No recent security events.</div>
           </section>

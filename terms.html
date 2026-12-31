@@ -16,26 +16,31 @@
     <main>
       <p class="eyebrow">Commercial &amp; Software Terms</p>
       <h1>Terms of Use</h1>
-      <p class="lead">Plain-language terms for Buttersauce Vault local software, offline commercial licenses, and Enterprise deployment engagements.</p>
-      <p class="meta-line">Last updated: December 29, 2026 · Publisher: <strong>Delusion Labs</strong> (Italy, EU) · Support: <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a> · Enterprise: <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a></p>
+      <p class="lead">Plain-language terms for Buttersauce Vault local software and offline Pro and Team licenses.</p>
+      <p class="meta-line">Last updated: December 31, 2026 · Published by Delusion Labs. Contact: <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a>. Payments, invoicing, and applicable buyer-side sales tax/VAT are processed by Polar.sh as Merchant of Record. · Custom scope: <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a></p>
 
       <h2>1. Local-first software, not a hosted service</h2>
-      <p>Buttersauce Vault is locally installed Linux software (<code>buttersauce-vaultd</code>, <code>bsv</code>, and the optional desktop companion). A purchase does not provide or require any hosted vault, cloud secret storage, or background license phone-home service. Entitlements, supported Linux distributions, Bubblewrap requirements (<code>&gt;= 0.12.0</code> for packaged standalone sandboxing), and delivery terms match the product description shown at checkout.</p>
+      <p>Buttersauce Vault is locally installed Linux software (<code>buttersauce-vaultd</code>, <code>bsv</code>, and the optional desktop companion). A purchase does not provide or require any hosted vault, cloud secret storage, or background license phone-home service. Entitlements, the supported platform (Debian 13 amd64 with a systemd user session), Bubblewrap requirements (<code>&gt;= 0.12.0</code> for packaged standalone sandboxing), and delivery terms match the product description shown at checkout.</p>
 
       <h2>2. Open-source license</h2>
       <p>Buttersauce Vault source code and Core packages are dual-licensed under <strong>MIT OR Apache-2.0</strong>. Nothing in these commercial terms restricts rights granted by the MIT or Apache-2.0 license shipped with the source code, and expired or missing paid licenses never lock you out of your local vault or encrypted backup export and restore.</p>
 
-      <h2>3. Offline-signed commercial licenses (Pro, Team, Enterprise)</h2>
+      <h2>3. Offline-signed commercial licenses (Pro and Team)</h2>
       <p>Commercial entitlements are fulfilled as offline Ed25519-signed license files verified locally against the public key embedded in official release packages. The issuer private key remains offline under Delusion Labs custody. Checkout, invoicing, VAT/sales tax calculation, and payment processing are handled by Polar as Merchant of Record; Polar's buyer terms apply alongside these terms.</p>
-      <p>For Team and Enterprise licenses, seat allowances, priority support, and organization-policy assistance are commercial and contractual entitlements rather than online license-server enforcement.</p>
+      <p>Paid license tiers are Pro and Team. Seat allowances, priority support, and organization-policy assistance for Team are commercial and contractual entitlements rather than online license-server enforcement. Custom scope is arranged by emailing <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a>.</p>
+      <p>Licenses are manually signed offline and emailed within 1 business day (up to 48 hours on weekends or holidays) of confirmed payment. After Polar confirms the order, the signed license file is sent privately by email. Install it with <code>bsv license set</code>.</p>
 
-      <h2>4. Acceptable use and operator responsibility</h2>
+      <h2>4. Renewal and cancellation</h2>
+      <p>Annual licenses renew automatically unless canceled before the renewal date through your Polar customer portal. Canceling stops future billing and keeps access active through the end of the current paid period.</p>
+      <p>Refunds are described in the <a href="refunds.html">Refund Policy</a>. A full refund is available within 14 days of purchase on request.</p>
+
+      <h2>5. Acceptable use and operator responsibility</h2>
       <p>You are responsible for lawful use, holding proper authorization for any repository, API, or host you access, maintaining offline backups of your vault and recovery passphrases, and hardening the underlying Linux host. Do not use Buttersauce Vault to access systems without authorization or to circumvent employer or provider policies.</p>
 
-      <h2>5. Security boundaries and warranty disclaimer</h2>
-      <p>Buttersauce Vault reduces credential-exposure risk within its documented Unix-privilege, proxy, and Bubblewrap threat model, but no software defends against a compromised root account, passwordless <code>sudo</code>, <code>docker</code> group escalation, or credentials already committed to Git history. Except as required by mandatory applicable law, the software is provided "as is" without implied warranties, and liability is limited to the fees paid for the relevant order in the preceding 12 months. Mandatory EU and statutory consumer rights are not excluded or limited.</p>
+      <h2>6. Security boundaries and warranty disclaimer</h2>
+      <p>Buttersauce Vault reduces credential-exposure risk within its documented Unix-privilege, proxy, and Bubblewrap threat model, but no software defends against a compromised root account, passwordless <code>sudo</code>, <code>docker</code> group escalation, same-user debugging if the OS allows <code>ptrace</code>, or credentials already committed to Git history. Except as required by mandatory applicable law, the software is provided "as is" without implied warranties, and liability is limited to the fees paid for the relevant order in the preceding 12 months. Mandatory EU and statutory consumer rights are not excluded or limited.</p>
 
-      <h2>6. Governing law and jurisdiction</h2>
+      <h2>7. Governing law and jurisdiction</h2>
       <p>These terms are governed by the laws of Italy and applicable European Union consumer and digital-content regulations. For business customers, disputes fall under the competent courts in Italy; consumers retain mandatory local jurisdiction and statutory protections under applicable law.</p>
 
       <nav class="legal-nav" aria-label="Legal navigation">

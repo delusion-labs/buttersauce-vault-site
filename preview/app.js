@@ -13,7 +13,7 @@ const previewProfiles = {
   profiles: [
     { name: "github", methods: ["GET", "POST"], org_blocked_methods: ["DELETE"], restricted_paths: ["/user/keys"], hosts: [{ host: "api.github.com", inject: true, org_blocked: false }] },
     { name: "llm", methods: ["GET", "POST"], org_blocked_methods: [], restricted_paths: [], hosts: [{ host: "api.openai.com", inject: true, org_blocked: false }] },
-    { name: "pkg", methods: ["GET", "POST"], org_blocked_methods: [], restricted_paths: [], hosts: [{ host: "registry.npmjs.org", inject: true, org_blocked: false }] },
+    { name: "pkg", methods: ["GET", "POST"], org_blocked_methods: [], restricted_paths: [], hosts: [{ host: "registry.npmjs.org", inject: false, org_blocked: false }] },
     { name: "ssh", methods: [], org_blocked_methods: [], restricted_paths: [], hosts: [] }
   ],
   org_constraints: { allowed_hosts: ["api.github.com"], denied_hosts: [], denied_path_prefixes: ["/user/keys"], allowed_ssh_hosts: ["git.example.org"], denied_ssh_hosts: [] }
@@ -22,7 +22,7 @@ const previewRows = [
   { seq: 128, ts: previewTime - 5400, kind: "tripwire", profile: "github", host: "[redacted]", method: "POST", path: "[redacted]", reason: "Request blocked" },
   { seq: 129, ts: previewTime - 2200, kind: "deny", profile: "llm", host: "[redacted]", method: "GET", path: "[redacted]", reason: "Policy restriction" },
   { seq: 130, ts: previewTime - 720, kind: "inject", profile: "github", host: "[redacted]", method: "GET", path: "[redacted]", reason: "Request allowed" },
-  { seq: 131, ts: previewTime - 120, kind: "scrub", profile: "pkg", host: "[redacted]", method: "POST", path: "[redacted]", reason: "Response scrubbed" }
+  { seq: 131, ts: previewTime - 120, kind: "scrub", profile: "github", host: "[redacted]", method: "POST", path: "[redacted]", reason: "Blocked reflection" }
 ];
 const previewMetadata = [
   { name: "github-work", name_redacted: false, kind: "github", scopes: ["api.github.com"], fingerprint: null },
@@ -464,7 +464,7 @@ function eventTone(kind) {
 }
 
 function eventLabel(kind) {
-  return ({ tripwire: "Tripwire", deny: "Denied", inject: "Injected", scrub: "Scrubbed" })[kind] || kind;
+  return ({ tripwire: "Tripwire", deny: "Denied", inject: "Injected", scrub: "Blocked reflection" })[kind] || kind;
 }
 
 function activityItem(row) {

@@ -119,6 +119,13 @@ p {
   font-size: 15px;
 }
 p strong { color: var(--text); }
+ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  color: var(--muted);
+  font-size: 15px;
+}
+li { margin: 0 0 6px; }
 .legal-nav {
   display: flex;
   justify-content: space-between;
