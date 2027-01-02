@@ -16,8 +16,8 @@
     <main>
       <p class="eyebrow">Commercial &amp; Software Terms</p>
       <h1>Terms of Use</h1>
-      <p class="lead">Plain-language terms for Buttersauce Vault local software and offline Pro and Team licenses.</p>
-      <p class="meta-line">Last updated: December 31, 2026 · Published by Delusion Labs. Contact: <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a>. Payments, invoicing, and applicable buyer-side sales tax/VAT are processed by Polar.sh as Merchant of Record. · Custom scope: <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a></p>
+      <p class="lead">Plain-language terms for Buttersauce Vault local software, offline Pro and Team licenses, and CI Guard entitlements.</p>
+      <p class="meta-line">Last updated: January 2, 2027 · Published by Delusion Labs. Contact: <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a>. Payments, invoicing, and applicable buyer-side sales tax/VAT are processed by Polar.sh as Merchant of Record. · Custom scope: <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a></p>
 
       <h2>1. Local-first software, not a hosted service</h2>
       <p>Buttersauce Vault is locally installed Linux software (<code>buttersauce-vaultd</code>, <code>bsv</code>, and the optional desktop companion). A purchase does not provide or require any hosted vault, cloud secret storage, or background license phone-home service. Entitlements, the supported platform (Debian 13 amd64 with a systemd user session), Bubblewrap requirements (<code>&gt;= 0.12.0</code> for packaged standalone sandboxing), and delivery terms match the product description shown at checkout.</p>
@@ -29,6 +29,7 @@
       <p>Commercial entitlements are fulfilled as offline Ed25519-signed license files verified locally against the public key embedded in official release packages. The issuer private key remains offline under Delusion Labs custody. Checkout, invoicing, VAT/sales tax calculation, and payment processing are handled by Polar as Merchant of Record; Polar's buyer terms apply alongside these terms.</p>
       <p>Paid license tiers are Pro and Team. Seat allowances, priority support, and organization-policy assistance for Team are commercial and contractual entitlements rather than online license-server enforcement. Custom scope is arranged by emailing <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a>.</p>
       <p>Licenses are manually signed offline and emailed within 1 business day (up to 48 hours on weekends or holidays) of confirmed payment. After Polar confirms the order, the signed license file is sent privately by email. Install it with <code>bsv license set</code>.</p>
+      <p>CI Guard is a separate paid entitlement on the same official packages. Evaluation entitlements carry <code>ci.guard.eval</code>, require Pro or Team tier, and last at most 14 days. Organization entitlements carry <code>ci.guard.org</code> and require Team tier. Polar checkout currently sells Vault Pro and Team compliance-export licenses. There is no CI Guard Polar SKU and no published CI Guard dollar price. Request a signed CI Guard entitlement from <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a> or <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a>. Missing or expired CI Guard entitlements refuse <code>bsv ci run</code> and do not lock Core vault custody.</p>
 
       <h2>4. Renewal and cancellation</h2>
       <p>Annual licenses renew automatically unless canceled before the renewal date through your Polar customer portal. Canceling stops future billing and keeps access active through the end of the current paid period.</p>

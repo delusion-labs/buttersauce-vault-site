@@ -38,6 +38,7 @@
         <a href="#quickstart">60s proof</a>
         <a href="#desktop">Desktop</a>
         <a href="#pricing">Pricing</a>
+        <a href="ci-guard/">CI Guard</a>
         <a href="ide/">Buttersauce OS Agent</a>
         <a class="nav-action" href="preview/">Interactive preview</a>
       </nav>
@@ -57,16 +58,17 @@
             only on HTTPS requests that match the bound host, methods, path prefixes, and auth header.</p>
           <div class="hero-actions">
             <a class="btn btn-primary"
-              href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.0.1" target="_blank"
-              rel="noreferrer">Download v1.0.1</a>
+              href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1" target="_blank"
+              rel="noreferrer">Download v1.1.1</a>
             <a class="btn btn-secondary" href="#quickstart">See the 60-second proof</a>
             <a class="btn btn-secondary" href="preview/">Click through the live UI</a>
+            <a class="btn btn-secondary" href="ci-guard/">CI Guard for self-hosted runners</a>
             <a class="btn btn-secondary" href="ide/">Meet Buttersauce Workstation</a>
           </div>
-          <p class="hero-platform-note">v1.0.1 packages:
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault_1.0.1_amd64.deb">buttersauce-vault_1.0.1_amd64.deb</a>,
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault-desktop_1.0.1_amd64.deb">buttersauce-vault-desktop_1.0.1_amd64.deb</a>,
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</p>
+          <p class="hero-platform-note">v1.1.1 packages:
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb">buttersauce-vault_1.1.1_amd64.deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb">buttersauce-vault-desktop_1.1.1_amd64.deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS">SHA256SUMS</a>.</p>
           <div class="hero-meta">
             <span>HTTPS proxy for command-line tools and agents</span>
             <span>Separate <code>_bsvault</code> Unix UID</span>
@@ -178,15 +180,15 @@
               <span>Debian 13 amd64 · systemd user session · Bubblewrap &gt;= 0.12.0</span>
               <button class="copy-btn" type="button" data-copy-target="quickstart-code">Copy</button>
             </div>
-            <pre class="code-body" id="quickstart-code"><code># Download v1.0.1 from:
-# https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.0.1
-# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault_1.0.1_amd64.deb
-# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault-desktop_1.0.1_amd64.deb
-# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/SHA256SUMS
+            <pre class="code-body" id="quickstart-code"><code># Download v1.1.1 from:
+# https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1
+# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb
+# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb
+# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS
 
 # 0. Verify checksums, then install headless + desktop .deb
 sha256sum -c SHA256SUMS
-sudo apt install ./buttersauce-vault_1.0.1_amd64.deb ./buttersauce-vault-desktop_1.0.1_amd64.deb
+sudo apt install ./buttersauce-vault_1.1.1_amd64.deb ./buttersauce-vault-desktop_1.1.1_amd64.deb
 
 # 1. Log out and back in for bsv-users, then initialize your vault
 bsv init
@@ -659,11 +661,11 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
                     stroke-linejoin="round" />
                 </svg><span>Always-free encrypted vault export and restore</span></li>
             </ul>
-            <p class="tier-desc">v1.0.1:
-              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.0.1">release</a>,
-              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault_1.0.1_amd64.deb">headless .deb</a>,
-              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault-desktop_1.0.1_amd64.deb">desktop .deb</a>,
-              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</p>
+            <p class="tier-desc">v1.1.1:
+              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1">release</a>,
+              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb">headless .deb</a>,
+              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb">desktop .deb</a>,
+              <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS">SHA256SUMS</a>.</p>
             <a class="btn btn-secondary btn-full" href="#quickstart">Start with Core</a>
           </article>
 
@@ -739,7 +741,12 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
         <p class="pricing-footnote">Supported platform: Debian 13 amd64 (<code>.deb</code>) with a systemd user
           session. Ask before purchasing if you need mixed-OS coverage. Checkout and VAT/sales-tax invoicing are
           handled by Polar (Merchant of Record). Paid licenses are signed offline using Delusion Labs' offline Ed25519
-          key and delivered privately via email. Custom scope: email
+          key and delivered privately via email. Polar Pro and Team checkout currently sells signed compliance-export
+          licenses. CI Guard is a separate paid entitlement: evaluation lasts at most 14 days and requires Pro or Team
+          plus <code>ci.guard.eval</code>; organization use requires Team plus <code>ci.guard.org</code>. There is no
+          CI Guard Polar SKU yet. Request a signed CI Guard entitlement from
+          <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a> or
+          <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a>. Custom scope: email
           <a href="mailto:enterprise@buttersauce.dev">enterprise@buttersauce.dev</a>.
           Review <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy</a>, and <a
             href="refunds.html">Refunds</a>.</p>
@@ -760,6 +767,26 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
             <a class="btn btn-primary" href="ide/">Explore Buttersauce</a>
             <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce" target="_blank"
               rel="noreferrer">GitHub Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="ide-banner">
+          <div>
+            <p class="section-label">Paid unattended jobs</p>
+            <h2>CI Guard runs leased agent jobs on self-hosted Debian 13.</h2>
+            <p>CI Guard reuses the same <code>_bsvault</code> daemon. A signed lease binds the command, repository,
+              hosts, and budget. The child sees placeholders. A portable <code>.bsvproof</code> records the run.
+              Evaluation entitlements last at most 14 days. Organization entitlements require Team tier.
+              There is no separate Polar checkout SKU for CI Guard yet.</p>
+          </div>
+          <div class="ide-banner-actions">
+            <a class="btn btn-primary" href="ci-guard/">Read the CI Guard page</a>
+            <a class="btn btn-secondary" href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1" target="_blank"
+              rel="noreferrer">Download v1.1.1</a>
           </div>
         </div>
       </div>
@@ -811,6 +838,13 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
                 signed compliance audit bundles and the corresponding support terms.</p>
             </details>
             <details>
+              <summary><span>Does buying Pro or Team on Polar include CI Guard?</span></summary>
+              <p>No. Polar checkout currently sells Vault Pro and Team licenses for signed compliance audit export.
+                CI Guard needs a separately signed entitlement. Evaluation uses <code>ci.guard.eval</code> on Pro or
+                Team and lasts at most 14 days. Organization use uses <code>ci.guard.org</code> and requires Team.
+                There is no CI Guard Polar SKU yet. See the <a href="ci-guard/">CI Guard page</a>.</p>
+            </details>
+            <details>
               <summary><span>Can I use Vault with Claude Code, Codex, Aider, or similar tools?</span></summary>
               <p>Yes, when the tool honors <code>HTTPS_PROXY</code> and a custom CA. Use
                 <code>bsv run --profile github,llm -- &lt;your-agent&gt;</code>. The proxy speaks HTTP/1.1 only and
@@ -821,7 +855,7 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
               <summary><span>Does it run on macOS or Windows?</span></summary>
               <p>Not yet. Buttersauce Vault supports Debian 13 amd64 with a systemd user session, where Bubblewrap
                 mount namespaces, systemd, and Unix peer-UID sockets provide the isolation boundary that has been
-                tested. Native macOS and Windows ports are not available in v1.0.1.</p>
+                tested. Native macOS and Windows ports are not available in v1.1.1.</p>
             </details>
             <details>
               <summary><span>Found a boundary bypass? How do I report it?</span></summary>
@@ -848,11 +882,11 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
           </a>
           <p class="footer-desc">Local-first Linux credential broker built by Delusion Labs. Dual-licensed MIT OR
             Apache-2.0.</p>
-          <p class="footer-desc">v1.0.1:
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.0.1">release</a>,
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault_1.0.1_amd64.deb">headless .deb</a>,
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/buttersauce-vault-desktop_1.0.1_amd64.deb">desktop .deb</a>,
-            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</p>
+          <p class="footer-desc">v1.1.1:
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1">release</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb">headless .deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb">desktop .deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS">SHA256SUMS</a>.</p>
         </div>
 
         <div class="footer-cols">
@@ -863,9 +897,11 @@ bsv run --profile github --github-app github-app-a -- gh pr create --fill</code>
             <a href="#desktop">Desktop Companion</a>
             <a href="preview/">Interactive Preview</a>
             <a href="#pricing">Pricing</a>
+            <a href="ci-guard/">CI Guard</a>
           </div>
           <div>
             <h3>Delusion Labs</h3>
+            <a href="ci-guard/">CI Guard</a>
             <a href="ide/">Buttersauce Workstation</a>
             <a href="https://github.com/delusion-labs/buttersauce-vault" target="_blank" rel="noreferrer">Open-Source Repo</a>
             <a href="https://github.com/delusion-labs/buttersauce" target="_blank" rel="noreferrer">Buttersauce Workstation Repo</a>

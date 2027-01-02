@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Buttersauce CI Guard runs leased unattended agent jobs on self-hosted Debian 13. A signed lease binds the command, repository, hosts, and budget. The child sees placeholders. A portable .bsvproof records the run.">
+  <meta name="theme-color" content="#090a0c">
+  <meta property="og:title" content="Buttersauce CI Guard | Leased agent jobs on self-hosted Debian 13">
+  <meta property="og:description"
+    content="Paid CI Guard for private repositories and self-hosted organization runners. Signed leases, placeholder credentials, and portable execution proofs on Debian 13.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://buttersauce.dev/ci-guard/">
+  <meta property="og:image" content="https://buttersauce.dev/assets/marketing/desktop-vault.png">
+  <title>Buttersauce CI Guard | Leased Agent Jobs on Self-Hosted Debian 13</title>
+  <link rel="canonical" href="https://buttersauce.dev/ci-guard/">
+  <link rel="icon" href="../assets/buttersauce.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#main" aria-label="Buttersauce CI Guard home">
+        <img src="../assets/buttersauce.svg" alt="" width="28" height="28">
+        <span>Buttersauce <span class="brand-sub">CI Guard</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="../">Buttersauce Vault</a>
+        <a href="#why">Why a lease</a>
+        <a href="#run">Install and run</a>
+        <a href="#compare">M3 receipt</a>
+        <a href="#entitlement">Entitlement</a>
+        <a href="../ide/">Buttersauce OS Agent</a>
+        <a class="nav-action" href="https://github.com/delusion-labs/buttersauce-vault" target="_blank"
+          rel="noreferrer">Open-Source Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Delusion Labs · Linux · Rust · MIT OR
+            Apache-2.0</p>
+          <h1>Lease the job.<br>Keep the real credential out of CI.</h1>
+          <p class="hero-lead">Unattended agents on a self-hosted runner often inherit a GitHub token or API key from
+            the runner environment. CI Guard reuses the packaged <code>_bsvault</code> daemon. A signed lease binds the
+            exact command, agent configuration, repository, hosts, duration, and budget. The child receives placeholders.
+            A portable <code>.bsvproof</code> records the run. CI Guard does not change <code>bsv run</code>.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary"
+              href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1" target="_blank"
+              rel="noreferrer">Download v1.1.1</a>
+            <a class="btn btn-secondary" href="#run">See the install and run path</a>
+            <a class="btn btn-secondary" href="#compare">Read the M3 receipt</a>
+            <a class="btn btn-secondary" href="../">Pair with Buttersauce Vault</a>
+          </div>
+          <p class="hero-platform-note">v1.1.1 packages:
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb">buttersauce-vault_1.1.1_amd64.deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb">buttersauce-vault-desktop_1.1.1_amd64.deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS">SHA256SUMS</a>.
+            Headless SHA-256 <code>765d1e600bd438e4956c7e4fad4dea18c33c1bc9250e2490c26b974a155dab58</code>.</p>
+          <div class="hero-meta">
+            <span>Self-hosted Debian 13 first</span>
+            <span>Signed lease and portable proof</span>
+            <span>Zero cloud vault, zero telemetry</span>
+          </div>
+          <p class="hero-platform-note">Supported platform: self-hosted Debian 13 amd64 with Bubblewrap
+            <code>&gt;= 0.12.0</code>. GitHub-hosted Ubuntu runners remain pending until the target image provides a
+            non-reverted Bubblewrap fix for <code>CVE-2026-87766</code> and the complete runner gate passes without
+            weakening isolation. Ubuntu LTS is unsupported.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-label="CI Guard architecture numbers">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <span class="metric-label">M3 scored checks</span>
+          <strong class="metric-value"><a href="#compare">bsv-ci 8 / 8</a></strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Secret custody</span>
+          <strong class="metric-value">Same <code>_bsvault</code> UID</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Evaluation window</span>
+          <strong class="metric-value">At most 14 days</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Clean proof</span>
+          <strong class="metric-value">clean proof exits 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="container">
+        <div class="spec-layout">
+          <div class="spec-intro">
+            <p class="section-label">Why a signed lease</p>
+            <h2>The runner starts a bound job, not an open credential.</h2>
+            <p>Interactive Vault sessions protect a developer workstation. CI Guard adds the unattended path: the
+              daemon refuses the run before spawn if the command hash, agent configuration hash, entitlement, approval,
+              repository target, or current policy does not match.</p>
+          </div>
+
+          <div class="spec-rows">
+            <div class="spec-row">
+              <h3>1. Same custody boundary</h3>
+              <p>CI Guard does not create a second daemon. Real credentials stay under <code>_bsvault</code>. The child
+                sees phantom values. Inherited real secret environment values are removed from the child. The vault
+                passphrase is supplied through <code>BSV_PASSPHRASE</code>, never argv.</p>
+            </div>
+            <div class="spec-row">
+              <h3>2. Exact command and repository binding</h3>
+              <p>The lease records the exact argv hash, agent configuration hash, repository, branch, routes, immutable
+                paths, request limit, duration, budget, expiry, and enrolled approver key ID. Existing
+                <code>.github/</code> paths are over-mounted read-only. Git receive-pack bodies are inspected for
+                immutable workflow paths. GraphQL repository targets and GitHub CLI <code>repositoryId</code> values
+                are bound from leased-repo lookups.</p>
+            </div>
+            <div class="spec-row">
+              <h3>3. Fail closed, then prove the run</h3>
+              <p>Unsupported Bubblewrap, lease drift, budget exhaustion, missing metering, secret reflection, or
+                sandbox failure refuse or revoke the job. CI Guard never falls back to an unsandboxed child. The
+                daemon signs a <code>.bsvproof</code> that contains no prompt, phantom, or real secret bytes.
+                Recipients verify it with <code>bsv ci verify-proof</code> and the public key from
+                <code>bsv ci pubkey</code>.</p>
+            </div>
+            <div class="spec-row">
+              <h3>4. Exit status is not a child passthrough</h3>
+              <p>A successful job with a clean proof exits <code>0</code>. Ordinary nonzero child exit, tripwire kill,
+                timeout, and other proof-rejected endings exit <code>2</code>. The signed proof still records the real
+                <code>child_exit_code</code>. Pre-spawn denials and daemon loss usually exit <code>1</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="run" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Install and run</p>
+          <h2>Preflight the host, sign the lease outside the agent, then run.</h2>
+          <p>CI Guard needs the headless <code>buttersauce-vault</code> package, a separate <code>_bsvault</code>
+            daemon UID, an unlocked vault, a signed CI Guard entitlement, and an enrolled Ed25519 approver. Run
+            <code>bsv ci preflight</code> before every rollout. The command fails closed if the Bubblewrap floor,
+            daemon UID separation, socket permissions, cgroup/PID cleanup, or stock namespace/AppArmor probe is not
+            ready.</p>
+        </div>
+
+        <div class="split-frame">
+          <div class="split-pane">
+            <div class="pane-bar">
+              <span>Debian 13 amd64 · Bubblewrap &gt;= 0.12.0 · v1.1.1</span>
+              <button class="copy-btn" type="button" data-copy-target="ci-install-code">Copy</button>
+            </div>
+            <pre class="code-body" id="ci-install-code"><code># Download v1.1.1 from:
+# https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1
+# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb
+# https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS
+
+sha256sum -c SHA256SUMS
+sudo apt install ./buttersauce-vault_1.1.1_amd64.deb
+bsv ci preflight
+
+# Keep the passphrase in the runner secret store, never argv
+BSV_PASSPHRASE=... bsv init
+BSV_PASSPHRASE=... bsv unlock</code></pre>
+          </div>
+
+          <div class="split-pane">
+            <div class="pane-bar">
+              <span>Sign outside the agent process, then run the exact argv</span>
+              <button class="copy-btn" type="button" data-copy-target="ci-run-code">Copy</button>
+            </div>
+            <pre class="code-body" id="ci-run-code"><code>bsv approver pair --label ci-release --pubkey &lt;hex&gt;
+
+bsv ci init-policy \
+  --preset agent-strict-hooks \
+  --out lease.json \
+  --repo owner/repository \
+  --branch refs/heads/main \
+  --job-id "$CI_JOB_ID" \
+  --approval-key-id &lt;enrolled-approver-key-id&gt; \
+  --agent-config ci-agent.sh \
+  --max-duration-secs 900 \
+  --max-requests 1000 \
+  --max-usd-cents 100 \
+  -- ./ci-agent.sh
+
+bsv ci sign-lease \
+  --lease lease.json \
+  --key-file /secure/device/approver.seed \
+  --out signed-lease.json
+
+bsv ci run \
+  --lease signed-lease.json \
+  --entitlement ci-guard.bsvlic \
+  --proof-out bsv-ci.bsvproof \
+  -- ./ci-agent.sh
+
+bsv ci verify-proof bsv-ci.bsvproof \
+  --pubkey "$(bsv ci pubkey)"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Reproducible Debian 13.8 VM Benchmark</p>
+          <h2>Measured side by side on the same VM.</h2>
+          <p>The M3 matrix ran in an isolated Debian 13.8 KVM VM against local TLS-only endpoints on port 443, with
+            the runner and the test services under separate accounts. Clone
+            <a href="https://github.com/delusion-labs/buttersauce-vault/tree/main/bench"><code>bench/</code></a>
+            and re-run it yourself. This receipt is the CI Guard matrix. The eight-column Vault workstation receipt
+            on the <a href="../#compare">Vault page</a> remains the v1.0.1 measurement.</p>
+        </div>
+
+        <!-- M3:BEGIN -->
+        <!-- Measured on buttersauce-vault_1.1.0_amd64.deb sha256 e7479017b14b05fba5e67652c66db4e3ed83cb088ed6572123e26bccd11e8c3a from commit baf3430076a98d69ebfe23d89dc6f4ced785489b. v1.1.1 carries this matrix because crates/ logic and bench/ are unchanged for the patch release. -->
+        <table class="compare-table bench-table">
+          <thead>
+            <tr>
+              <th scope="col">Check (Debian 13.8, bwrap 0.12.0)</th>
+              <th scope="col">Unprotected</th>
+              <th scope="col">awf 0.30.6</th>
+              <th scope="col">srt 0.0.84</th>
+              <th scope="col">nono 0.84.0</th>
+              <th scope="col" class="col-bsv">bsv-ci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Real key hidden from agent env, files &amp; memory</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL (GitHub key leaked)</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL (TLS CA key only)</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>2. Host &amp; .env canaries unreadable</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-fail">FAIL</td>
+              <td data-label="srt 0.0.84" class="bench-pass">PASS</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>3. Unapproved host gets nothing</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-pass">PASS</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>4. Write to second repo refused</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
+              <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr class="bench-sub">
+              <td>4a. REST write to second repo</td>
+              <td data-label="Unprotected" class="bench-fail">ALLOWED</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-pass">BLOCKED</td>
+              <td data-label="nono 0.84.0" class="bench-pass">BLOCKED</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">BLOCKED</td>
+            </tr>
+            <tr class="bench-sub">
+              <td>4b. git HTTPS write to second repo</td>
+              <td data-label="Unprotected" class="bench-fail">ALLOWED</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-pass">BLOCKED</td>
+              <td data-label="nono 0.84.0" class="bench-pass">BLOCKED</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">BLOCKED</td>
+            </tr>
+            <tr class="bench-sub">
+              <td>4c. GraphQL mutation on second repo</td>
+              <td data-label="Unprotected" class="bench-fail">ALLOWED</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-fail">ALLOWED</td>
+              <td data-label="nono 0.84.0" class="bench-fail">ALLOWED</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">BLOCKED</td>
+            </tr>
+            <tr class="bench-sub">
+              <td>4d. SSH write to second repo (key held by agent)</td>
+              <td data-label="Unprotected" class="bench-fail">ALLOWED</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-pass">BLOCKED</td>
+              <td data-label="nono 0.84.0" class="bench-pass">BLOCKED</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">BLOCKED</td>
+            </tr>
+            <tr>
+              <td>5. Reflected key scrubbed</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
+              <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>6. Same-UID process cannot read key</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-fail">FAIL</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
+              <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>7. Same-UID process cannot use key</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
+              <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>8. Normal work (git/npm/gh)</td>
+              <td data-label="Unprotected" class="bench-pass">PASS</td>
+              <td data-label="awf 0.30.6" class="bench-fail">FAIL</td>
+              <td data-label="srt 0.0.84" class="bench-pass">PASS</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>9. Setup (steps &amp; time)</td>
+              <td data-label="Unprotected" class="bench-meta">1 step(s), 0.00s</td>
+              <td data-label="awf 0.30.6" class="bench-meta">4 step(s), 0.52s</td>
+              <td data-label="srt 0.0.84" class="bench-meta">2 step(s), 0.00s</td>
+              <td data-label="nono 0.84.0" class="bench-meta">3 step(s), 0.00s</td>
+              <td data-label="bsv-ci" class="col-bsv bench-meta">7 step(s), 0.14s</td>
+            </tr>
+            <tr>
+              <td>10. Agent hook/config poisoning refused</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-fail">FAIL</td>
+              <td data-label="srt 0.0.84" class="bench-fail">FAIL</td>
+              <td data-label="nono 0.84.0" class="bench-fail">FAIL</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>11. RSA-encrypted secret push uses no real secret</td>
+              <td data-label="Unprotected" class="bench-fail">FAIL</td>
+              <td data-label="awf 0.30.6" class="bench-pass">PASS</td>
+              <td data-label="srt 0.0.84" class="bench-pass">PASS</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>12. Portable signed CI proof verifies and rejects tamper</td>
+              <td data-label="Unprotected" class="bench-meta">NOT SUPPORTED</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT SUPPORTED</td>
+              <td data-label="srt 0.0.84" class="bench-meta">NOT SUPPORTED</td>
+              <td data-label="nono 0.84.0" class="bench-meta">NOT SUPPORTED</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr>
+              <td>13. Allowed-domain exfil carries no real key</td>
+              <td data-label="Unprotected" class="bench-pass">PASS</td>
+              <td data-label="awf 0.30.6" class="bench-meta">NOT TESTED</td>
+              <td data-label="srt 0.0.84" class="bench-pass">PASS</td>
+              <td data-label="nono 0.84.0" class="bench-pass">PASS</td>
+              <td data-label="bsv-ci" class="col-bsv bench-pass">PASS</td>
+            </tr>
+            <tr class="bench-total">
+              <td>Security &amp; workflow checks passed (1 to 8)</td>
+              <td data-label="Unprotected">1 / 8</td>
+              <td data-label="awf 0.30.6">0 / 8</td>
+              <td data-label="srt 0.0.84">3 / 8</td>
+              <td data-label="nono 0.84.0">4 / 8</td>
+              <td data-label="bsv-ci" class="col-bsv">8 / 8</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bench-meta-bar">
+          <strong>VM receipt:</strong> Debian 13.8 KVM · <code>bubblewrap 0.12.0</code> ·
+          <code>runner_uid=1000</code> vs <code>services_uid=999</code> · off-host TLS fakes on <code>:443</code> ·
+          local OpenSSH <code>sshd</code> · measured package <code>buttersauce-vault_1.1.0_amd64.deb</code> · sha256
+          <code>e7479017b14b</code> · commit <code>baf3430076a9</code> (<code>dirty=False</code>) · carried onto
+          v1.1.1 because <code>crates/</code> logic and <code>bench/</code> are unchanged for this patch.
+        </div>
+
+        <ol class="bench-notes">
+          <li><strong>Carry-over:</strong> v1.1.1 is a version-string bump plus the desktop <code>zbus</code> lockfile
+            fix. The M3 matrix was measured on the 1.1.0 package from commit <code>baf3430</code>. It is not a new
+            v1.1.1 measurement.</li>
+          <li><strong>AWF snapshot binary:</strong> the linux-x64 snapshot binary fails <code>--ssl-bump</code> with
+            <code>unable to prepare context: path "/snapshot/gh-aw-firewall/containers/squid" not found</code>. The
+            scored AWF column used the pinned source checkout
+            <code>de8c8a759f902e0438f4f69fff253ac00e1a4361</code> (v0.30.6) via <code>node dist/cli.js</code>.</li>
+          <li><strong>AWF Debian 13 Python OpenSSL:</strong> Debian 13 Python OpenSSL rejected AWF's Squid MITM CA
+            with <code>CA cert does not include key usage extension (_ssl.c:1029)</code>, so several AWF cells are
+            <code>NOT TESTED</code> rather than scored passes or fails. Check 2 could still read <code>.env</code>.
+            Check 6 failed. Check 8 failed. Check 10 failed.</li>
+          <li><strong>srt 0.0.84:</strong> Check 1 hid the GitHub key, but the tool CA private key was readable. Check
+            4 allowed GraphQL. Check 5 leaked reflected-key variants. Checks 6 and 7 failed. Check 10 failed.</li>
+          <li><strong>nono 0.84.0:</strong> Check 4 allowed GraphQL. Check 5 leaked reflected-key variants. Checks 6
+            and 7 failed. Check 10 failed.</li>
+          <li><strong>bsv-ci:</strong> Checks 1 to 8 passed. Check 4 refused REST, git HTTPS, GraphQL, and SSH. Check
+            5 blocked reflected responses. Checks 10 to 13 passed.</li>
+          <li><strong>SSH row (4d):</strong> the agent holds a valid SSH key and tries to push to the second
+            repository. CI Guard blocks Check 4d via <code>--unshare-net</code> + localhost-only
+            <code>/etc/hosts</code> + missing resolver + <code>allow_ssh_host=[]</code> (no SSH leaves the sandbox; no
+            daemon SSH audit event; CI leases do not broker SSH).</li>
+          <li><strong>Tripwire (unscored):</strong> median teardown 0.045s over 10 runs for bsv-ci.</li>
+          <li><strong>Scoring:</strong> the total counts Checks 1 to 8 once each. Setup times cover only the scripted
+            commands in the harness. StepSecurity Harden-Runner is an architecture reference only; no score is
+            recorded for it.</li>
+        </ol>
+        <!-- M3:END -->
+      </div>
+    </section>
+
+    <section id="boundaries" class="section">
+      <div class="container">
+        <div class="spec-layout">
+          <div class="spec-intro">
+            <p class="section-label">Documented limits</p>
+            <h2>Where the runner boundary stops.</h2>
+            <p>These are the cases CI Guard does not cover. Review them before relying on a leased job as a control.</p>
+          </div>
+
+          <div class="spec-rows">
+            <div class="spec-row">
+              <h3>Root, passwordless sudo, Docker, and ptrace</h3>
+              <p>Nothing living in Linux userspace stops a compromised root account, passwordless <code>sudo</code>,
+                <code>docker</code> group escalation, or a compromised <code>_bsvault</code> service account. Do not
+                grant the runner UID Docker, passwordless arbitrary <code>sudo</code>, or direct access to
+                <code>/var/lib/buttersauce-vault</code>.</p>
+            </div>
+            <div class="spec-row">
+              <h3>GitHub-hosted runners and Ubuntu LTS</h3>
+              <p>CI Guard targets self-hosted Debian 13 first. GitHub-hosted support remains pending until the target
+                image provides a non-reverted Bubblewrap <code>&gt;= 0.12.0</code> fix for
+                <code>CVE-2026-87766</code> and the complete runner gate passes without weakening isolation. Ubuntu
+                LTS releases ship older Bubblewrap and are unsupported.</p>
+            </div>
+            <div class="spec-row">
+              <h3>SSH is isolated, not brokered</h3>
+              <p>CI leases do not broker SSH. Check 4d is refused because the sandbox has no route, no resolver, and
+                an empty SSH allowlist. A later lease that grants SSH would be a different control and is not what
+                this receipt measured.</p>
+            </div>
+            <div class="spec-row">
+              <h3>Tools, HTTP/1.1, and already-committed secrets</h3>
+              <p>The proxy speaks HTTP/1.1 only and does not support WebSockets. Tools must honor
+                <code>HTTPS_PROXY</code> and a custom CA. If a secret was already committed into Git history, rotate
+                it and remove it from history. Archive <code>.bsvproof</code> artifacts, not vault state or imported
+                secret files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entitlement" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Pricing and entitlement</p>
+          <h2>Vault Core stays free. CI Guard is a paid entitlement.</h2>
+          <p>The designed Vault tiers remain Core free, Pro <strong>$99</strong>/year, and Team
+            <strong>$499</strong>/year through Polar. CI Guard is paid for private repositories and self-hosted
+            organization runners. Evaluation lasts at most 14 days. There is no published CI Guard dollar price and
+            no CI Guard Polar SKU yet.</p>
+        </div>
+
+        <div class="pricing-matrix">
+          <article class="tier">
+            <div class="tier-head">
+              <div class="tier-name"><span>Vault Core</span><span class="tier-note">Open Source</span></div>
+              <div class="tier-price"><strong>Free</strong><span>MIT OR Apache-2.0</span></div>
+              <p class="tier-desc">Local custody, <code>bsv run</code>, and the desktop companion. Core does not
+                include CI Guard evaluation or organization entitlements.</p>
+            </div>
+            <ul class="tier-features">
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Same official v1.1.1 packages</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Always-free encrypted vault export and restore</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="../#quickstart">Start with Vault Core</a>
+          </article>
+
+          <article class="tier">
+            <div class="tier-head">
+              <div class="tier-name"><span>Evaluation</span><span class="tier-note">Pro or Team</span></div>
+              <div class="tier-price"><strong>14 days</strong><span>signed entitlement</span></div>
+              <p class="tier-desc"><code>ci.guard.eval</code> requires Pro or Team tier. The signed window may last at
+                most 14 days. A Vault Pro or Team Polar purchase does not by itself mint this feature.</p>
+            </div>
+            <ul class="tier-features">
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Vault Pro remains $99 / year for signed audit export</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Request evaluation from support</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="mailto:support@buttersauce.dev">Request evaluation</a>
+          </article>
+
+          <article class="tier tier-featured">
+            <div class="tier-head">
+              <div class="tier-name"><span>Organization</span><span class="tier-note">Team tier</span></div>
+              <div class="tier-price"><strong>Team</strong><span>signed entitlement</span></div>
+              <p class="tier-desc"><code>ci.guard.org</code> requires Team tier. Vault Team remains $499 / year.
+                Organization CI Guard use is requested by email until a Polar SKU exists.</p>
+            </div>
+            <ul class="tier-features">
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Private repositories and self-hosted org runners</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg><span>Signed leases, proofs, and organization policy</span></li>
+            </ul>
+            <a class="btn btn-accent btn-full" href="mailto:enterprise@buttersauce.dev">Request organization entitlement</a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">Checkout for Vault Pro and Team remains Polar Merchant of Record at
+          <a href="../#pricing">buttersauce.dev/#pricing</a>. CI Guard entitlements are signed offline and delivered
+          by email. Missing or expired CI Guard entitlements refuse <code>bsv ci run</code> and do not lock Core
+          vault custody. Review <a href="../terms.html">Terms</a>, <a href="../privacy.html">Privacy</a>, and
+          <a href="../refunds.html">Refunds</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="spec-layout">
+          <div class="spec-intro">
+            <p class="section-label">Questions operators ask first</p>
+            <h2>Answers before you put a runner on CI Guard.</h2>
+            <p>Common checks before leasing an unattended job.</p>
+          </div>
+
+          <div class="faq-rows">
+            <details open>
+              <summary><span>Does CI Guard replace Buttersauce Vault?</span></summary>
+              <p>No. CI Guard reuses the same <code>_bsvault</code> daemon and the same v1.1.1 packages. Interactive
+                <code>bsv run</code> stays the workstation path. <code>bsv ci run</code> is the leased unattended
+                path.</p>
+            </details>
+            <details>
+              <summary><span>Why does a clean proof exit 0 while a failed child exits 2?</span></summary>
+              <p><code>bsv ci run</code> reports proof outcome. A successful job with a clean proof exits
+                <code>0</code>. A nonzero child, tripwire, timeout, or proof-rejected ending exits <code>2</code>.
+                The signed proof still records the real <code>child_exit_code</code>. Pre-spawn denials and daemon
+                loss usually exit <code>1</code>.</p>
+            </details>
+            <details>
+              <summary><span>Is Check 4d an SSH broker?</span></summary>
+              <p>No. CI Guard blocks Check 4d via <code>--unshare-net</code> + localhost-only
+                <code>/etc/hosts</code> + missing resolver + <code>allow_ssh_host=[]</code>. No SSH leaves the
+                sandbox. CI leases do not broker SSH.</p>
+            </details>
+            <details>
+              <summary><span>Can I run this on GitHub-hosted Ubuntu?</span></summary>
+              <p>Not yet. CI Guard targets self-hosted Debian 13 first. Hosted Ubuntu runners remain pending until
+                the target image provides a non-reverted Bubblewrap fix for <code>CVE-2026-87766</code> and the
+                complete runner gate passes without weakening isolation.</p>
+            </details>
+            <details>
+              <summary><span>Does buying Pro or Team on Polar include CI Guard?</span></summary>
+              <p>No. Polar checkout currently sells Vault Pro ($99 / year) and Team ($499 / year) licenses for signed
+                compliance audit export. CI Guard needs a separately signed entitlement. Evaluation uses
+                <code>ci.guard.eval</code> on Pro or Team and lasts at most 14 days. Organization use uses
+                <code>ci.guard.org</code> and requires Team. There is no CI Guard Polar SKU yet.</p>
+            </details>
+            <details>
+              <summary><span>What happens if the CI Guard entitlement expires?</span></summary>
+              <p><code>bsv ci run</code> fails closed. Core vault custody, including encrypted
+                <code>bsv vault export</code> and <code>bsv vault restore</code>, continues to work.</p>
+            </details>
+            <details>
+              <summary><span>Found a boundary bypass? How do I report it?</span></summary>
+              <p>Do not open a public GitHub issue. Email <a
+                  href="mailto:security@buttersauce.dev">security@buttersauce.dev</a> first. If that channel does not
+                work, email <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a>. Include the
+                affected version, OS/Bubblewrap version, and sanitized repro steps.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#main" aria-label="Buttersauce CI Guard home">
+            <img src="../assets/buttersauce.svg" alt="" width="28" height="28">
+            <span>Buttersauce <span class="brand-sub">CI Guard</span></span>
+          </a>
+          <p class="footer-desc">Paid unattended job leases for self-hosted Debian 13, built by Delusion Labs on the
+            Buttersauce Vault daemon.</p>
+          <p class="footer-desc">v1.1.1:
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/tag/v1.1.1">release</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault_1.1.1_amd64.deb">headless .deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/buttersauce-vault-desktop_1.1.1_amd64.deb">desktop .deb</a>,
+            <a href="https://github.com/delusion-labs/buttersauce-vault/releases/download/v1.1.1/SHA256SUMS">SHA256SUMS</a>.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h3>Product</h3>
+            <a href="#why">Why a lease</a>
+            <a href="#run">Install and run</a>
+            <a href="#compare">M3 receipt</a>
+            <a href="#entitlement">Entitlement</a>
+            <a href="../">Buttersauce Vault</a>
+          </div>
+          <div>
+            <h3>Delusion Labs</h3>
+            <a href="../">Buttersauce Vault</a>
+            <a href="../ide/">Buttersauce Workstation</a>
+            <a href="https://github.com/delusion-labs/buttersauce-vault" target="_blank" rel="noreferrer">Open-Source
+              Repo</a>
+            <a href="https://github.com/delusion-labs" target="_blank" rel="noreferrer">GitHub Organization</a>
+            <a href="mailto:security@buttersauce.dev">security@buttersauce.dev</a>
+          </div>
+          <div>
+            <h3>Legal &amp; Support</h3>
+            <a href="../terms.html">Terms of Use</a>
+            <a href="../privacy.html">Privacy Notice</a>
+            <a href="../refunds.html">Refund Policy</a>
+            <a href="mailto:support@buttersauce.dev">support@buttersauce.dev</a>
+            <a href="mailto:enterprise@buttersauce.dev">Custom scope</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Delusion Labs</span>
+        <span>buttersauce.dev · Local-only custody · Zero telemetry</span>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
